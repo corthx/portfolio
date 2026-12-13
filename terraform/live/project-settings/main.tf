@@ -21,7 +21,7 @@ provider "gitlab" {
 
 module "project_settings" {
   source  = "gitlab.com/corthx/project-settings/gitlab"
-  version = "0.0.7"
+  version = "0.0.10"
 
   project          = local.project
   name             = "Portfolio"
@@ -32,6 +32,7 @@ module "project_settings" {
   avatar_path = "${path.module}/../../../public/icon-192x192-black.png"
   # The commit convention, which the squash commit takes from the MR title.
   mr_title_template = "#%%{issue_id} :<gitmoji>: %%{issue_title}"
+  standard_badges   = ["pipeline", "release"]
 
   features = {
     pages    = "enabled"
