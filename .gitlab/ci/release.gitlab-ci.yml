@@ -1,0 +1,65 @@
+---
+# One job: the resource group only locks a single job, and the version must stay
+# locked from computing it to tagging it.
+release:
+  stage: release
+  needs:
+    - lint
+    - test:e2e
+  dependencies: []
+  extends:
+    - .default-retry
+    - .not-interruptible
+    - .toolset:release
+  cache:
+    - !reference [".mise-cache", cache]
+    - !reference [".npm-cache", cache]
+  rules:
+    - !reference [".release:rules", rules]
+  resource_group: release
+  variables:
+    GIT_DEPTH: "0"
+    SENTRY_AUTH_TOKEN: $CUSTOM_SENTRY_AUTH_TOKEN
+  before_script:
+    - !reference [".mise-before_script", before_script]
+    - git fetch --quiet --tags --force
+  script:
+    - latest_tag=$(git tag --list --sort=-v:refname | grep -E '^[0-9]+\.[0-9]+\.[0-9]+$' | head -n 1 || true)
+    - |
+      if [ -n "$latest_tag" ] && [ "$(git rev-parse "$latest_tag^{commit}")" = "$CI_COMMIT_SHA" ]; then
+        echo "$latest_tag is already released on this commit: deploying it again."
+        echo "RELEASE_VERSION=$latest_tag" > release.env
+        exit 0
+      fi
+      if [ -n "$latest_tag" ] && git merge-base --is-ancestor HEAD "$latest_tag"; then
+        echo "$latest_tag already holds this commit: a newer pipeline released it." >&2
+        exit 1
+      fi
+    # With include_paths, git-cliff ignores tags on commits outside the paths: give it the range.
+    - range=${latest_tag:+$latest_tag..HEAD}
+    - version=$(git cliff $range --bumped-version)
+    - |
+      if [ "$version" = "$latest_tag" ]; then
+        echo "No commit since $latest_tag touches the site's files." >&2
+        exit 1
+      fi
+    - git cliff $range --tag "$version" --strip all --output release-notes.md
+    - cat release-notes.md
+    # Ahead of `npm ci`, whose postinstall runs `nuxt prepare`.
+    - cp "$PRODUCTION_ENV_FILE" .env
+    - echo -e "\nNUXT_PUBLIC_VERSION=${version}\n" >> .env
+    - export NUXT_SENTRY_RELEASE="$version"
+    - !reference [".npm-before_script", before_script]
+    - npm run generate
+    - tar -czf "site-$version.tar.gz" -C .output/public .
+    - glab auth login --job-token "$CI_JOB_TOKEN" --hostname "$CI_SERVER_FQDN" --api-protocol "$CI_SERVER_PROTOCOL"
+    # Keep the package name in sync with the download in .gitlab/ci/deploy.gitlab-ci.yml.
+    - glab release create "$version" "site-$version.tar.gz#Site#package" --use-package-registry --package-name site
+      --repo "$CI_PROJECT_PATH" --ref "$CI_COMMIT_SHA" --name "$version" --tag-message "$version"
+      --notes-file release-notes.md
+    - echo "RELEASE_VERSION=$version" > release.env
+  artifacts:
+    reports:
+      dotenv: release.env
+    # Rolling back retries an old pages job, which reads its version from here.
+    expire_in: never

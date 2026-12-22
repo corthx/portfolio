@@ -31,7 +31,7 @@ module "project_settings" {
   # The site's own icon, so the project and the website stay in sync.
   avatar_path = "${path.module}/../../../public/icon-192x192-black.png"
   # The commit convention, which the squash commit takes from the MR title.
-  mr_title_template = "#%%{issue_id} :<gitmoji>: %%{issue_title}"
+  mr_title_template = "<type>: %%{issue_title} #%%{issue_id}"
   standard_badges   = ["pipeline", "release"]
 
   features = {

@@ -1,32 +1,21 @@
 ---
 pages:
   stage: deploy
+  image: alpine:3.24.4
   needs:
-    - job: lint
-      optional: true
-    - job: test:e2e
-      optional: true
-  dependencies: []
+    - release
   extends:
     - .default-retry
     - .not-interruptible
-    - .toolset:node
-  cache:
-    - !reference [".mise-cache", cache]
-    - !reference [".npm-cache", cache]
+    - .no-checkout
   rules:
     - !reference [".deploy:rules", rules]
-  variables:
-    SENTRY_AUTH_TOKEN: $CUSTOM_SENTRY_AUTH_TOKEN
-    NUXT_SENTRY_RELEASE: $CI_COMMIT_TAG
-  before_script:
-    - !reference [".mise-before_script", before_script]
-    # Ahead of `npm ci`, whose postinstall runs `nuxt prepare`.
-    - cp "$PRODUCTION_ENV_FILE" .env
-    - echo -e "\nNUXT_PUBLIC_VERSION=${CI_COMMIT_TAG}\n" >> .env
-    - !reference [".npm-before_script", before_script]
   script:
-    - npm run generate
+    - mkdir -p .output/public
+    - |
+      wget -q -O - --header "JOB-TOKEN: $CI_JOB_TOKEN" \
+        "$CI_API_V4_URL/projects/$CI_PROJECT_ID/packages/generic/site/$RELEASE_VERSION/site-$RELEASE_VERSION.tar.gz" \
+        | tar -xzf - -C .output/public
   artifacts:
     paths:
       - .output/public
@@ -34,5 +23,6 @@ pages:
   publish: .output/public
   environment:
     name: production
+    action: start
     url: https://hervaud.fr
     deployment_tier: production

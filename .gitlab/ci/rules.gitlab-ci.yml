@@ -16,6 +16,9 @@
 .if-merge-request: &if-merge-request
   if: '$CI_PIPELINE_SOURCE == "merge_request_event"'
 
+.if-merge-request-renovate: &if-merge-request-renovate
+  if: '$CI_PIPELINE_SOURCE == "merge_request_event" && $CI_MERGE_REQUEST_SOURCE_BRANCH_NAME =~ /^renovate\//'
+
 .if-merge-request-label-tofu-plan: &if-merge-request-label-tofu-plan
   if: '$CI_PIPELINE_SOURCE == "merge_request_event" && $CI_MERGE_REQUEST_LABELS =~ /(^|,)tofu:plan(,|$)/'
 
@@ -24,9 +27,6 @@
 
 .if-default-branch: &if-default-branch
   if: '$CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH && $CI_PIPELINE_SOURCE == "push"'
-
-.if-tag: &if-tag
-  if: '$CI_COMMIT_TAG =~ /^\d+\.\d+\.\d+$/'
 
 .if-manual-run: &if-manual-run
   if: '$CI_PIPELINE_SOURCE == "web" && $MANUAL_RUN == "true"'
@@ -44,6 +44,29 @@
   if: '$CI_PIPELINE_SOURCE == "schedule" && $SCHEDULE_TASK == "token-rotation"'
 
 # --- Change-pattern anchors (bare lists; aliased into a rule's `changes:`) ----
+
+# Keep in sync with include_paths in cliff.toml.
+.site-patterns: &site-patterns
+  - app.vue
+  - error.vue
+  - nuxt.config.ts
+  - sentry.client.config.ts
+  - tsconfig.json
+  - package.json
+  - package-lock.json
+  - mise.toml
+  - assets/**/*
+  - components/**/*
+  - composables/**/*
+  - i18n/**/*
+  - layouts/**/*
+  - pages/**/*
+  - plugins/**/*
+  - public/**/*
+  - server/**/*
+  - storyblok/**/*
+  - volt/**/*
+  - .gitlab/ci/release.gitlab-ci.yml
 
 .renovate-config-patterns: &renovate-config-patterns
   - renovate.json5
@@ -104,6 +127,19 @@
 
 # --- Composite rule sets (the public API — `!reference` these from jobs) ------
 
+# Renovate's MR titles and branches carry no issue number, so they can never match.
+.lint:mr-title:rules:
+  rules:
+    - <<: *if-merge-request-renovate
+      when: never
+    - <<: *if-merge-request
+
+.lint:mr-source-branch:rules:
+  rules:
+    - <<: *if-merge-request-renovate
+      when: never
+    - <<: *if-merge-request
+
 .lint:rules:
   rules:
     - <<: *if-merge-request
@@ -116,9 +152,6 @@
     - <<: *if-default-branch
       variables:
         LINT_TASK: "pre-commit:run:all"
-    - <<: *if-tag
-      variables:
-        LINT_TASK: "pre-commit:run:all"
     - <<: *if-manual-run
       variables:
         LINT_TASK: "pre-commit:run:all"
@@ -127,19 +160,23 @@
   rules:
     - <<: *if-merge-request
     - <<: *if-default-branch
-    - <<: *if-tag
     - <<: *if-manual-run
 
 .test:rules:
   rules:
     - <<: *if-merge-request
     - <<: *if-default-branch
-    - <<: *if-tag
     - <<: *if-manual-run
+
+.release:rules:
+  rules:
+    - <<: *if-default-branch
+      changes: *site-patterns
 
 .deploy:rules:
   rules:
-    - <<: *if-tag
+    - <<: *if-default-branch
+      changes: *site-patterns
 
 .renovate:rules:
   rules:

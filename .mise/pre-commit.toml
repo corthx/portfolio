@@ -1,14 +1,6 @@
 ["pre-commit:setup"]
 description = "Install the git hooks pre-commit manages"
-# pre-commit installs the `pre-commit` stage and nothing else unless the other
-# hook types are named
-run = '''
-pre-commit install \
-  --hook-type pre-commit \
-  --hook-type prepare-commit-msg \
-  --hook-type commit-msg \
-  --hook-type pre-push
-'''
+run = "pre-commit install"
 sources = [".pre-commit-config.yaml"]
 
 ["pre-commit:run"]

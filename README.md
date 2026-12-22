@@ -60,7 +60,9 @@ mkcert localhost
 
 #### Project deployment
 
-The project is currently deployed on GitLab pages using GitLab CI.  
+The project is currently deployed on GitLab pages using GitLab CI. Every push to `main` that changes the site creates
+a release, versioned and described by [git-cliff](https://git-cliff.org) from the commits since the last one, then
+deploys it to production.  
 If you wish to deploy the project by another way, you could follow these steps:
 
 - Create a `.env` file following the `.env.example` file structure. Here is a detailed explanation of each env variable:
@@ -99,28 +101,8 @@ To update the types according to the architecture used in the StoryBlok space, f
 
 #### Git hooks
 
-The hooks below are managed by [pre-commit](https://pre-commit.com/) (see `.pre-commit-config.yaml`); the ones that
-are not off-the-shelf tools live in `.gitlab/git-hooks/`. They are installed for you when you enter the project
-folder, or by hand with `mise run pre-commit:setup`.
-
-##### Issue id auto-filler
-
-This custom Git hook allow to write your commit without the issue id, as it will automatically insert it at the start of a commit (if not already present, avoiding duplications), so you don't have to.  
-Both committing using `git commit -m` and `git commit` editor are supported.
-
-##### Commit checker
-
-This custom Git hook will check every commit you do, and ensure that it is following [our convention](#commit-convention). If a commit does not match the convention, it will be aborted.
-
-##### Branch name checker
-
-This custom Git hook will check every branch you're trying to push to, and ensure that it is following [our convention](#branch-naming-convention). If the branch name does not match the convention, the push will be aborted.
-
-##### Merge request link generator
-
-This custom Git hook will display a link to quickly create a well-configured merge request each time your are pushing to a branch.
-
-##### Formatter and linter
+The hook below is managed by [pre-commit](https://pre-commit.com/) (see `.pre-commit-config.yaml`). It is installed
+for you when you enter the project folder, or by hand with `mise run pre-commit:setup`.
 
 This Git hook runs [Prettier](https://prettier.io/), [ESLint](https://eslint.org/),
 [yamllint](https://yamllint.readthedocs.io/), [markdownlint](https://github.com/DavidAnson/markdownlint) and
@@ -137,40 +119,38 @@ This repository is following a bunch of conventions to have a uniform code base.
 To keep the commit history easy to read, commits must be clear and detailed.  
 Please read [Atomic commits](#atomic-commits) first.
 
-Commits should follow the following format:
+Merge requests are squashed into one commit, titled after the merge request, so only the merge request title has a
+format, checked in CI. It follows [Conventional Commits](https://www.conventionalcommits.org/), ending with the GitLab
+issue id:
 
 ```text
-#<issue-id> :<gitmoji>: [<scope>] <description>
-<body>
+<type>(<scope>): <description> #<issue-id>
 ```
 
-- `<issue-id>`: The GitLab issue id this branch is linked to. The issue id is a number
-- `<gitmoji>`: The Gitmoji to label your commit, see [Gitmojies](https://gitmoji.dev)
-- `<scope>`: **[Optional, Encouraged]** The scope this commit's changes acts on (Login page, Button component, Database service…). This should not be more than two words.
-- `<description>`: A short description of the work contained in the commit. This description should be at least 10 characters long. Here is a little tip to know what to put as a description: Complete this phrase: If merged, this commit will... and here it is, you have a description! (don’t put the start of the phrase into your commit).
-- `<body>`: **[Optional]** Additional information, this could be links, text, requests…
+- `<type>`: One of `feat`, `fix`, `refactor`, `docs`, `style`, `perf`, `test`, `chore` or `security`. `feat` releases
+  a minor version, the others a patch one
+- `<scope>`: **[Optional, Encouraged]** The part of the project the commit acts on, in one word (`contact`, `gitlab`,
+  `renovate`…)
+- `<description>`: What the commit does, starting with a capital letter, 3 to 72 characters long. Complete this phrase:
+  If merged, this commit will…
+- `<issue-id>`: The GitLab issue id this branch is linked to
 
 ##### Examples
 
 ```text
-#234 :bug: [Bed card] Fix wrong patient lastname displayed
+fix(experience): Fix the wrong company name displayed #234
 ```
 
 ```text
-#234 :sparkles: [Database service] Secure connection to the database
-Following the jinja connection conventions: https://myinsanewebsite.com/wouhou
+feat(contact): Add a button to copy the email address #234
 ```
 
 ```text
-#234 :pencil: [Readme] Explain how to use Ansible
+docs(readme): Explain how to run the website locally #234
 ```
 
 ```text
-#234 :art: Format code
-```
-
-```text
-#234 :wrench: Export compile_commands.json file when building project
+chore(gitlab): Cache the tflint plugins #234
 ```
 
 #### Atomic commits
@@ -187,7 +167,7 @@ Your commits change should not be hard to read.
 
 #### Branch naming convention
 
-To keep branches readable, you must name the branch you create according to the following format:
+To keep branches readable, you must name the branch you create according to the following format, checked in CI:
 
 ```text
 <issue-id>-<issue-summary>

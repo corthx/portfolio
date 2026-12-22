@@ -67,6 +67,11 @@ variables:
     TOOLSET: lint
     TOOLSET_TOOLS: "node npm:npm python opentofu tflint pre-commit shellcheck markdownlint-cli2 pipx pipx:yamllint"
 
+.toolset:release:
+  variables:
+    TOOLSET: release
+    TOOLSET_TOOLS: "node npm:npm git-cliff glab"
+
 # Base before_script: install the job's mise-managed tools and put them on PATH.
 # Pair it with one of the `.toolset:*` sets above.
 .mise-before_script:
