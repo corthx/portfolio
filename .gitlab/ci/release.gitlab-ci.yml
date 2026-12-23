@@ -63,3 +63,6 @@ release:
       dotenv: release.env
     # Rolling back retries an old pages job, which reads its version from here.
     expire_in: never
+  environment:
+    name: production
+    action: prepare
