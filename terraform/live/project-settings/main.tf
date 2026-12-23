@@ -41,5 +41,7 @@ module "project_settings" {
     feature_flags = "private"
     # Error tracking shows the Sentry issues there.
     monitor = "enabled"
+    # Releases hold the built site there, which pages deploys.
+    package_registry = "private"
   }
 }
