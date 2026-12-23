@@ -21,7 +21,7 @@ provider "gitlab" {
 
 module "project_settings" {
   source  = "gitlab.com/corthx/project-settings/gitlab"
-  version = "0.0.11"
+  version = "0.0.12"
 
   project          = local.project
   name             = "Portfolio"
