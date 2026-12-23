@@ -70,6 +70,7 @@
 
 .test-patterns: &test-patterns
   - cypress.config.ts
+  - cypress.smoke.config.ts
   - cypress/**/*
   - mise.ci.toml
   # Types the site imports: `nuxt generate` type-checks them.
@@ -200,6 +201,12 @@
   rules:
     - <<: *if-default-branch
       changes: *site-patterns
+
+.rollback:rules:
+  rules:
+    - <<: *if-default-branch
+      changes: *site-patterns
+      when: on_failure
 
 .renovate:rules:
   rules:

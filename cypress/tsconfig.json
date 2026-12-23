@@ -1,9 +1,13 @@
 {
-  "extends": "@vue/tsconfig/tsconfig.dom.json",
   "include": ["./**/*.ts"],
   "compilerOptions": {
     "target": "es6",
     "lib": ["es6", "dom"],
+    "module": "esnext",
+    "moduleResolution": "bundler",
+    "strict": true,
+    "noEmit": true,
+    "skipLibCheck": true,
     "sourceMap": true,
     "types": ["cypress", "node"]
   }

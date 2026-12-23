@@ -51,8 +51,8 @@ release:
     - export NUXT_SENTRY_RELEASE="$version"
     - !reference [".npm-before_script", before_script]
     - npm run generate
+    - printf '{"version":"%s","commit":"%s"}\n' "$version" "$CI_COMMIT_SHA" > .output/public/version.json
     - tar -czf "site-$version.tar.gz" -C .output/public .
-    - glab auth login --job-token "$CI_JOB_TOKEN" --hostname "$CI_SERVER_FQDN" --api-protocol "$CI_SERVER_PROTOCOL"
     # Keep the package name in sync with the download in .gitlab/ci/deploy.gitlab-ci.yml.
     - glab release create "$version" "site-$version.tar.gz#Site#package" --use-package-registry --package-name site
       --repo "$CI_PROJECT_PATH" --ref "$CI_COMMIT_SHA" --name "$version" --tag-message "$version"
@@ -61,8 +61,6 @@ release:
   artifacts:
     reports:
       dotenv: release.env
-    # Rolling back retries an old pages job, which reads its version from here.
-    expire_in: never
   environment:
     name: production
     action: prepare

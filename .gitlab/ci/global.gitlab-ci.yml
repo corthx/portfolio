@@ -28,6 +28,9 @@ variables:
   # Loads mise.ci.toml on top of mise.toml, and leaves mise.dev.toml
   MISE_ENV: ci
   MISE_YES: "1"
+  # Logs glab in with CI_JOB_TOKEN.
+  GLAB_ENABLE_CI_AUTOLOGIN: "true"
+  SITE_PROD_URL: https://hervaud.fr
 
 .default-retry:
   retry:
@@ -54,6 +57,9 @@ variables:
   image:
     name: renovate/renovate:44.257.7
     entrypoint: [""]
+
+.glab-image:
+  image: registry.gitlab.com/gitlab-org/cli:v1.135.0
 
 # Per-job tool sets. Adding a tool to mise.toml does not make it available to a
 # job — add it to the sets that need it

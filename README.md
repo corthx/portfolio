@@ -62,23 +62,32 @@ mkcert localhost
 
 The project is currently deployed on GitLab pages using GitLab CI. Every push to `main` that changes the site creates
 a release, versioned and described by [git-cliff](https://git-cliff.org) from the commits since the last one, then
-deploys it to production.  
+deploys it to production.
+
+The `verify` job then waits for the new release to be live and runs the smoke tests (`cypress/smoke`) on it. If they
+fail, `rollback` publishes the previous release again and `verify:rollback` tests it. The pipeline still fails, and the
+next change to the site deploys the broken commit again unless it's fixed or reverted. Run the tests yourself with
+`npm run test:e2e:smoke`.
+
+[`/version.json`](https://hervaud.fr/version.json) shows the version and commit that are live, even after a rollback.
+
+Failed pipelines on `main` are reported on Slack.
+
 If you wish to deploy the project by another way, you could follow these steps:
 
 - Create a `.env` file following the `.env.example` file structure. Here is a detailed explanation of each env variable:
 
-| Variable                         | Type                   | Description                                                                      |
-| -------------------------------- | ---------------------- | -------------------------------------------------------------------------------- |
-| `NUXT_PUBLIC_SENTRY_DSN`         | `String`, `undefined`  | The DSN to use to connect to a Sentry project                                    |
-| `NUXT_PUBLIC_MODE`               | `String`               | The mode the website is deployed for (`development`, `staging`, `production`...) |
-| `NUXT_PUBLIC_VERSION`            | `String`               | The version of the website deployed                                              |
-| `NUXT_PUBLIC_GTAG_ID`            | `String`, `undefined`  | The Id to use to connect to Google Analytics                                     |
-| `NUXT_STORYBLOK_ACCESS_TOKEN`    | `String`, `undefined`  | The access token used to connect to the StoryBlok space                          |
-| `NUXT_STORYBLOK_VERSION`         | `String`, `undefined`  | The version used when getting StoryBlok stories                                  |
-| `NUXT_UNLEASH_PROXY_URL`         | `String`, `undefined`  | The URL of the Unleash proxy to use                                              |
-| `NUXT_UNLEASH_PROXY_CLIENT_KEY`  | `String`, `undefined`  | The client key to use when connecting to the Unleash proxy                       |
-| `NUXT_KEEP_DATA_TEST_ATTRIBUTES` | `Boolean`, `undefined` | Whether to keep the `data-test` attributes or no                                 |
-| `NUXT_BASE_URL`                  | `String`               | The base URL used by i18n                                                        |
+| Variable                        | Type                  | Description                                                                      |
+| ------------------------------- | --------------------- | -------------------------------------------------------------------------------- |
+| `NUXT_PUBLIC_SENTRY_DSN`        | `String`, `undefined` | The DSN to use to connect to a Sentry project                                    |
+| `NUXT_PUBLIC_MODE`              | `String`              | The mode the website is deployed for (`development`, `staging`, `production`...) |
+| `NUXT_PUBLIC_VERSION`           | `String`              | The version of the website deployed                                              |
+| `NUXT_PUBLIC_GTAG_ID`           | `String`, `undefined` | The Id to use to connect to Google Analytics                                     |
+| `NUXT_STORYBLOK_ACCESS_TOKEN`   | `String`, `undefined` | The access token used to connect to the StoryBlok space                          |
+| `NUXT_STORYBLOK_VERSION`        | `String`, `undefined` | The version used when getting StoryBlok stories                                  |
+| `NUXT_UNLEASH_PROXY_URL`        | `String`, `undefined` | The URL of the Unleash proxy to use                                              |
+| `NUXT_UNLEASH_PROXY_CLIENT_KEY` | `String`, `undefined` | The client key to use when connecting to the Unleash proxy                       |
+| `NUXT_BASE_URL`                 | `String`              | The base URL used by i18n                                                        |
 
 - Option 1: Run the website as a **static website** (used for GitLab pages deployment)
   - Generate a static version of the website with `npm run generate`

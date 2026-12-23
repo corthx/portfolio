@@ -1,0 +1,88 @@
+---
+.smoke-test:
+  image:
+    name: cypress/included:15.21.2
+    entrypoint: [""]
+  extends:
+    - .default-retry
+    - .not-interruptible
+  variables:
+    CYPRESS_BASE_URL: $SITE_PROD_URL
+  script:
+    - cypress run --e2e --config-file cypress.smoke.config.ts
+  artifacts:
+    when: on_failure
+    paths:
+      - cypress/screenshots/
+
+# GitLab publishes the site after the `deploy` job ends.
+.wait-for-version:
+  script:
+    - echo "Waiting for $expected_version to be live..."
+    - |
+      timeout 300 sh -c 'until wget -q -O - "$SITE_PROD_URL/version.json" | grep -qF "$1"; do sleep 5; done' \
+        sh "\"version\":\"$expected_version\""
+
+verify:
+  extends: .smoke-test
+  stage: deploy
+  needs:
+    - job: release
+    - job: deploy
+      artifacts: false
+  rules:
+    - !reference [".deploy:rules", rules]
+  script:
+    - expected_version="$RELEASE_VERSION"
+    - !reference [".wait-for-version", script]
+    - !reference [".smoke-test", script]
+
+# Can't retry the old `deploy` job: Pages refuses older pipelines, even with rollback retries allowed.
+rollback:
+  stage: deploy
+  needs:
+    - deploy
+    - verify
+  extends:
+    - .default-retry
+    - .not-interruptible
+    - .no-checkout
+    - .glab-image
+  rules:
+    - !reference [".rollback:rules", rules]
+  script:
+    - |
+      if [ -z "$PREVIOUS_VERSION" ]; then
+        echo "The version live before this deploy is unknown: please roll back by hand." >&2
+        exit 1
+      fi
+    # Holds the broken release, from the `deploy` artifacts.
+    - rm -rf .output/public
+    - mkdir -p .output/public
+    - glab packages download --name site --version "$PREVIOUS_VERSION" --filename "site-$PREVIOUS_VERSION.tar.gz"
+      --path /tmp/site.tar.gz --repo "$CI_PROJECT_PATH"
+    - tar -xzf /tmp/site.tar.gz -C .output/public
+    # `environment:` would record the broken commit instead.
+    - glab api "projects/$CI_PROJECT_ID/deployments" -f environment=production -f ref="$PREVIOUS_VERSION" -F tag=true
+      -f sha="$(jq -r .commit .output/public/version.json)" -f status=success
+      || echo "Could not record the rollback on the Environments page." >&2
+  pages:
+    publish: .output/public
+  artifacts:
+    paths:
+      - .output/public
+    expire_in: never
+
+verify:rollback:
+  extends: .smoke-test
+  stage: deploy
+  needs:
+    - deploy
+    - job: rollback
+      artifacts: false
+  rules:
+    - !reference [".deploy:rules", rules]
+  script:
+    - expected_version="$PREVIOUS_VERSION"
+    - !reference [".wait-for-version", script]
+    - !reference [".smoke-test", script]

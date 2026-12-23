@@ -1,28 +1,32 @@
 ---
-pages:
+deploy:
   stage: deploy
-  image: alpine:3.24.4
   needs:
     - release
   extends:
     - .default-retry
     - .not-interruptible
     - .no-checkout
+    - .glab-image
   rules:
     - !reference [".deploy:rules", rules]
   script:
+    - previous=$(wget -q -O - "$SITE_PROD_URL/version.json" | jq -r '.version // empty' || true)
+    - echo "PREVIOUS_VERSION=$previous" | tee previous.env
     - mkdir -p .output/public
-    - |
-      wget -q -O - --header "JOB-TOKEN: $CI_JOB_TOKEN" \
-        "$CI_API_V4_URL/projects/$CI_PROJECT_ID/packages/generic/site/$RELEASE_VERSION/site-$RELEASE_VERSION.tar.gz" \
-        | tar -xzf - -C .output/public
+    - glab packages download --name site --version "$RELEASE_VERSION" --filename "site-$RELEASE_VERSION.tar.gz"
+      --path /tmp/site.tar.gz --repo "$CI_PROJECT_PATH"
+    - tar -xzf /tmp/site.tar.gz -C .output/public
   artifacts:
     paths:
       - .output/public
+    reports:
+      dotenv: previous.env
     expire_in: never
-  publish: .output/public
+  pages:
+    publish: .output/public
   environment:
     name: production
     action: start
-    url: https://hervaud.fr
+    url: $SITE_PROD_URL
     deployment_tier: production

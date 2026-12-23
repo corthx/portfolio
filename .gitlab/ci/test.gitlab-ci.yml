@@ -13,6 +13,7 @@ test:e2e:
     - !reference [".test:rules", rules]
   script:
     - npm run test:e2e:record
+    - npm run test:e2e:smoke:local
   artifacts:
     paths:
       - cypress/videos/

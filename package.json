@@ -17,6 +17,8 @@
     "test:e2e": "start-server-and-test 'serve -p 4173 .output/public' http://localhost:4173 'cypress run --e2e'",
     "test:e2e:record": "start-server-and-test 'serve -p 4173 .output/public' http://localhost:4173 'cypress run --e2e --record'",
     "test:e2e:dev": "start-server-and-test 'serve -p 4173 .output/public' http://localhost:4173 'cypress open --e2e --browser chrome'",
+    "test:e2e:smoke": "cypress run --e2e --config-file cypress.smoke.config.ts",
+    "test:e2e:smoke:local": "start-server-and-test 'serve -p 4173 .output/public' http://localhost:4173 'cypress run --e2e --config-file cypress.smoke.config.ts --config baseUrl=http://localhost:4173'",
     "storyblok:login": "storyblok login",
     "storyblok:updatetypes": "storyblok components pull --space 314995 && storyblok ts generate --strict --space 314995 --custom-fields-parser .storyblok/custom-fields-parser.js",
     "postinstall": "nuxt prepare"
@@ -59,7 +61,6 @@
     "prettier": "3.10.1",
     "prettier-plugin-organize-imports": "4.3.0",
     "prettier-plugin-tailwindcss": "0.8.1",
-    "remove-attr": "0.0.15",
     "serve": "14.2.8",
     "start-server-and-test": "3.0.13",
     "storyblok": "4.26.1",

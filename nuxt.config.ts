@@ -1,5 +1,4 @@
 import tailwindcss from "@tailwindcss/vite";
-import removeAttr from "remove-attr";
 
 export default defineNuxtConfig({
   ssr: process.env.NUXT_CONFIG_SSR == "true" ? true : process.env.NUXT_CONFIG_SSR === "false" ? false : undefined,
@@ -56,12 +55,7 @@ export default defineNuxtConfig({
     typeCheck: true,
   },
   vite: {
-    plugins: [
-      tailwindcss(),
-      ...(process.env.NUXT_KEEP_DATA_TEST_ATTRIBUTES !== "true"
-        ? [removeAttr({ extensions: ["vue"], attributes: ["data-test"] })]
-        : []),
-    ],
+    plugins: [tailwindcss()],
   },
   css: ["~/assets/css/main.css"],
   sentry: {
