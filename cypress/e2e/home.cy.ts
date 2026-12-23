@@ -57,6 +57,23 @@ describe("Displaying home page", () => {
         expect($el[0]?.getBoundingClientRect().top).equal(0);
       });
     });
+
+    it("should highlight the section when moving to it before the page is ready", () => {
+      cy.intercept("/_nuxt/*.js", (req) => req.on("response", (res) => void res.setDelay(500)));
+      cy.visit("/", {
+        onBeforeLoad: ({ document }) => {
+          // "interactive" fires before the deferred scripts run.
+          document.addEventListener(
+            "readystatechange",
+            () => document.querySelector<HTMLElement>("[data-test='anchor-experience']")?.click(),
+            { once: true },
+          );
+        },
+      });
+
+      cy.getByData("anchor-experience").should("have.class", "font-bold");
+      cy.getByData("anchor-about").should("not.have.class", "font-bold");
+    });
   });
 
   context("About", () => {
