@@ -68,6 +68,17 @@
   - volt/**/*
   - .gitlab/ci/release.gitlab-ci.yml
 
+.test-patterns: &test-patterns
+  - cypress.config.ts
+  - cypress/**/*
+  - mise.ci.toml
+  # Types the site imports: `nuxt generate` type-checks them.
+  - .storyblok/types/**/*
+  # Holds the image, tool set and caches of the test jobs.
+  - .gitlab/ci/global.gitlab-ci.yml
+  - .gitlab/ci/generate-snapshot.gitlab-ci.yml
+  - .gitlab/ci/test.gitlab-ci.yml
+
 .renovate-config-patterns: &renovate-config-patterns
   - renovate.json5
   # Pins the .renovate-image the validator runs in: a newer Renovate can flag
@@ -159,12 +170,18 @@
 .generate-snapshot:rules:
   rules:
     - <<: *if-merge-request
+      changes: *site-patterns
+    - <<: *if-merge-request
+      changes: *test-patterns
     - <<: *if-default-branch
     - <<: *if-manual-run
 
 .test:rules:
   rules:
     - <<: *if-merge-request
+      changes: *site-patterns
+    - <<: *if-merge-request
+      changes: *test-patterns
     - <<: *if-default-branch
     - <<: *if-manual-run
 
