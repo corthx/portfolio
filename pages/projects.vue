@@ -2,10 +2,12 @@
 import type { Project } from "~/.storyblok/types/314995/storyblok-components";
 import { CustomLink } from "#components";
 
-defineI18nRoute({
-  paths: {
-    en: "/projects",
-    fr: "/projets",
+definePageMeta({
+  i18n: {
+    paths: {
+      en: "/projects",
+      fr: "/projets",
+    },
   },
 });
 

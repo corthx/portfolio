@@ -111,6 +111,7 @@ export default defineNuxtConfig({
     ],
     defaultLocale: "en",
     strategy: "prefix_except_default",
+    customRoutes: "meta",
     detectBrowserLanguage: {
       useCookie: true,
       redirectOn: "root",
