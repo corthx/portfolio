@@ -13,6 +13,8 @@ deploy:
   script:
     - previous=$(wget -q -O - "$SITE_PROD_URL/version.json" | jq -r '.version // empty' || true)
     - echo "PREVIOUS_VERSION=$previous" | tee previous.env
+    # The runner can reuse a folder with files from an earlier job.
+    - rm -rf .output/public
     - mkdir -p .output/public
     - glab packages download --name site --version "$RELEASE_VERSION" --filename "site-$RELEASE_VERSION.tar.gz"
       --path /tmp/site.tar.gz --repo "$CI_PROJECT_PATH"
