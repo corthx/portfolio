@@ -133,13 +133,14 @@ format, checked in CI. It follows [Conventional Commits](https://www.conventiona
 issue id:
 
 ```text
-<type>(<scope>): <description> #<issue-id>
+<type>(<scope>)!: <description> #<issue-id>
 ```
 
 - `<type>`: One of `feat`, `fix`, `refactor`, `docs`, `style`, `perf`, `test`, `chore` or `security`. `feat` releases
   a minor version, the others a patch one
 - `<scope>`: **[Optional, Encouraged]** The part of the project the commit acts on, in one word (`contact`, `gitlab`,
   `renovate`…)
+- `!`: **[Optional]** Marks a breaking change, which releases a major version
 - `<description>`: What the commit does, starting with a capital letter, 3 to 72 characters long. Complete this phrase:
   If merged, this commit will…
 - `<issue-id>`: The GitLab issue id this branch is linked to

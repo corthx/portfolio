@@ -1,5 +1,13 @@
 [changelog]
 body = """
+{% set breaking_commits = commits | filter(attribute="breaking", value=true) %}\
+{% if breaking_commits %}
+### 💥 Breaking changes
+{% for commit in breaking_commits %}
+- {% if commit.scope %}**({{ commit.scope }})** {% endif %}\
+{{ commit.breaking_description | upper_first }}\
+{% endfor %}
+{% endif %}
 {% for group_key, group_commits in commits | group_by(attribute="group") %}
 ### {{ group_key | split(pat="~") | last }}
 {% for commit in group_commits %}
