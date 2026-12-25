@@ -1,5 +1,6 @@
 projects:
   - portfolio
   - openapi-generator-kotlintoolchain-plugin
+  - zed-ext-http
   - matriled
   - dotfiles

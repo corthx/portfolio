@@ -1,0 +1,16 @@
+title: HTTP Zed Extension
+link: https://gitlab.com/corthx/zed-ext-http
+date: 2026-12-13
+summary: Zed extension to run HTTP requests from the editor
+description: A Zed extension written in Rust to run requests from .http files directly in the editor. Each
+  request gets a run button in the gutter, and the environment to use can be switched right from the code.
+  Requests are executed by httpyac, which the extension downloads by itself, so there is nothing else to
+  install.
+previewImage:
+  src: /images/projects/zed-ext-http.webp
+  alt: Screenshot of an .http file opened in Zed with the extension
+tags:
+  - Rust
+  - Zed
+  - HTTP
+  - GitLab
