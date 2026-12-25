@@ -60,14 +60,14 @@ commit_preprocessors = [
 
 # Nothing is skipped: a push of chores alone still releases, and needs notes.
 commit_parsers = [
-  { message = '^feat', group = "01~✨ Features" },
+  { message = "^feat", group = "01~✨ Features" },
   { message = '^fix\(deps\)', group = "06~⬆️ Dependencies" },
-  { message = '^fix', group = "02~🐛 Bug fixes" },
-  { message = '^security', group = "03~🔒 Security" },
-  { message = '^perf', group = "04~⚡ Performance" },
-  { message = '^docs', group = "05~📝 Documentation" },
+  { message = "^fix", group = "02~🐛 Bug fixes" },
+  { message = "^security", group = "03~🔒 Security" },
+  { message = "^perf", group = "04~⚡ Performance" },
+  { message = "^docs", group = "05~📝 Documentation" },
   { message = '^chore\(deps\)', group = "06~⬆️ Dependencies" },
-  { message = '.*', group = "07~🔧 Other changes" },
+  { message = ".*", group = "07~🔧 Other changes" },
 ]
 
 [bump]

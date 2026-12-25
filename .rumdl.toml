@@ -1,0 +1,13 @@
+[global]
+exclude = ["**/.terraform/**"]
+# line-length is prettier's business.
+disable = ["MD013"]
+
+# Two `##### Examples` headings sit under different parents. Renaming either
+# would break the anchors that link to them.
+[MD024]
+siblings-only = true
+
+[MD060]
+enabled = true
+style = "aligned"

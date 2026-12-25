@@ -17,10 +17,9 @@ default:
     entrypoint: [""]
 
 variables:
-  # mise's and pre-commit's stores default to $HOME, which is outside
-  # CI_PROJECT_DIR and therefore impossible for GitLab CI to cache.
+  # mise's store defaults to $HOME, which is outside CI_PROJECT_DIR and
+  # therefore impossible for GitLab CI to cache.
   MISE_DATA_DIR: $CI_PROJECT_DIR/.mise-data
-  PRE_COMMIT_HOME: $CI_PROJECT_DIR/.pre-commit-data
   # tflint's plugin dir defaults to ~/.tflint.d/plugins, same issue.
   TFLINT_PLUGIN_DIR: $CI_PROJECT_DIR/.tflint-data
   # Renovate reads it as its cacheDir.
@@ -71,7 +70,7 @@ variables:
 .toolset:lint:
   variables:
     TOOLSET: lint
-    TOOLSET_TOOLS: "node npm:npm python opentofu tflint pre-commit shellcheck markdownlint-cli2 pipx pipx:yamllint"
+    TOOLSET_TOOLS: "node npm:npm opentofu tflint shellcheck prek rumdl tombi github:owenlamont/ryl"
 
 .toolset:release:
   variables:
@@ -106,15 +105,6 @@ variables:
       prefix: $TOOLSET
     paths:
       - $MISE_DATA_DIR/
-    policy: pull-push
-
-.pre-commit-cache:
-  cache:
-    key:
-      files:
-        - .pre-commit-config.yaml
-    paths:
-      - $PRE_COMMIT_HOME/
     policy: pull-push
 
 # Rulesets fetched by `tflint --init` from the GitHub API, unauthenticated.

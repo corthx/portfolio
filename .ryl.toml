@@ -1,0 +1,23 @@
+[lint.rules]
+anchors = "enable"
+braces = "enable"
+brackets = "enable"
+colons = "enable"
+commas = "enable"
+# prettier collapses the gap before an inline comment to one space.
+comments = { min-spaces-from-content = 1 }
+comments-indentation = "enable"
+document-start = "enable"
+empty-lines = "enable"
+hyphens = "enable"
+indentation = "enable"
+key-duplicates = "enable"
+new-line-at-end-of-file = "enable"
+new-lines = "enable"
+trailing-spaces = "enable"
+truthy = "enable"
+line-length = { max = 120 }
+
+[lint.per-file-ignores]
+# Nuxt Content reads a file starting with `---` as empty.
+"content/**" = ["document-start"]

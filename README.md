@@ -96,11 +96,11 @@ The build fails if a YAML file has a missing, unknown or invalid field, if an en
 
 #### Git hooks
 
-The hook below is managed by [pre-commit](https://pre-commit.com/) (see `.pre-commit-config.yaml`). It is installed
-for you when you enter the project folder, or by hand with `mise run pre-commit:setup`.
+The hook below is managed by [prek](https://prek.j178.dev/) (see `prek.toml`). It is installed
+for you when you enter the project folder, or by hand with `mise run prek:setup`.
 
 This Git hook runs [Prettier](https://prettier.io/), [ESLint](https://eslint.org/),
-[yamllint](https://yamllint.readthedocs.io/), [markdownlint](https://github.com/DavidAnson/markdownlint) and
+[ryl](https://github.com/owenlamont/ryl), [rumdl](https://rumdl.dev/), [tombi](https://tombi-toml.github.io/tombi/) and
 [ShellCheck](https://www.shellcheck.net/) on the staged files before committing, so files are automatically formatted
 and obvious mistakes are caught before they reach a merge request. A hook that rewrites a file fails the commit and
 leaves the change unstaged, so you can review it before committing again.
