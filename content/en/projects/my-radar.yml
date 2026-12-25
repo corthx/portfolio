@@ -1,0 +1,12 @@
+title: MyRadar
+company: Epitech
+date: 2021-02-16
+summary: Plane collision simulator
+description: A simulator where planes move and collide unless within a control tower's radius. With varying
+  speeds and positions, collisions are efficiently detected using a quad tree algorithm.
+previewImage:
+  src: /images/projects/my-radar.webp
+  alt: Screenshot of the simulator
+tags:
+  - C
+  - CSFML

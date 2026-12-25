@@ -40,9 +40,9 @@ const endFormat = computed(() => {
 <template>
   <div>
     <strong>
-      <NuxtTime v-if="start" v-bind="startFormat" :datetime="start" :locale="locale" />
+      <NuxtTime v-if="start" v-bind="startFormat" :datetime="start" :locale="locale" time-zone="UTC" />
       -
-      <NuxtTime v-if="end && end < new Date()" v-bind="endFormat" :datetime="end" :locale="locale" />
+      <NuxtTime v-if="end && end < new Date()" v-bind="endFormat" :datetime="end" :locale="locale" time-zone="UTC" />
       <span v-else>{{ $t("present") }}</span>
     </strong>
   </div>

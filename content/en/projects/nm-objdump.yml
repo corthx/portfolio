@@ -1,0 +1,8 @@
+title: nm/objdump
+company: Epitech
+date: 2022-03-09
+summary: Rewrite nm & objdump CLI tools
+description: Recreate the nm and objdump UNIX tools using C and standard library.
+tags:
+  - C
+  - UNIX

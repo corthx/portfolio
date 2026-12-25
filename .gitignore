@@ -33,10 +33,6 @@ junit-report.xml
 /cypress/screenshots/
 /cypress/downloads/
 
-# Local ssh certificate
-localhost-key.pem
-localhost.pem
-
 # Tests
 /tests-results/
 

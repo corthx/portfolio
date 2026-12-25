@@ -1,0 +1,12 @@
+title: Tek1 Adventure
+company: Epitech
+date: 2021-12-15
+summary: Jeu RPG avec moteur de jeu personnalisé
+description: Un jeu RPG développé en C avec la CSFML. Un moteur de jeu personnalisé a été créé pour ce projet,
+  libérant automatiquement les ressources et optimisant le rafraîchissement des images.
+previewImage:
+  src: /images/projects/rpg.webp
+  alt: Screenshot of the Tek1 Adventure game
+tags:
+  - C
+  - CSFML

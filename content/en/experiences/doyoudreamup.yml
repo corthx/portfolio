@@ -1,0 +1,13 @@
+title: Intern DevOps
+company: dydu, DoYouDreamUp
+link: https://www.dydu.ai/en/
+startDate: 2021-07-01
+endDate: 2021-12-24
+role: Move CI and CD pipelines from legacy Jenkins instance to GitLab hosted instance using GitLab CI.
+  Building Slack bots using Python to send alerts according to prometheus metrics retrieved on hosted servers.
+tags:
+  - Jenkins
+  - GitLab CI
+  - Ansible
+  - Python
+  - Docker

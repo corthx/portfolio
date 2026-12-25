@@ -1,0 +1,20 @@
+title: Stagiaire Développeur FullStack
+company: Betclic
+link: https://betclicgroup.com
+startDate: 2025-03-03
+endDate: 2025-06-13
+role: >-
+  Modernisation et reconstruction de la partie gaming de la plateforme Casino en remplaçant un service legacy
+  par une architecture basée sur des microservices, résiliente, scalable et maintenable. Gestion de l’ensemble
+  du cycle de vie : lancement des jeux, placement des mises, récupération des gains.
+
+  Avec plus de 20 fournisseurs tiers, chacun demandant des API radicalement différentes, conception et
+  maintenance une plateforme flexible qui s’adapte à leurs protocoles spécifiques tout en traduisant toutes
+  les interactions dans un format unifié et indépendant des fournisseurs pour les systèmes internes.
+tags:
+  - Kotlin
+  - Ktor
+  - CosmosDB
+  - Azure
+  - Jenkins
+  - Bazel

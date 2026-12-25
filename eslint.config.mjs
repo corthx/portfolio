@@ -6,13 +6,7 @@ export default withNuxt(
   pluginCypress.configs.recommended,
   pluginMocha.configs.recommended,
   {
-    ignores: [".storyblok/**/*", "volt/**/*"],
-  },
-  {
-    files: ["storyblok/**/*.vue"],
-    rules: {
-      "vue/multi-word-component-names": "off",
-    },
+    ignores: ["volt/**/*"],
   },
   {
     rules: {

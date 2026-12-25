@@ -1,0 +1,14 @@
+title: Stagiaire DevOps
+company: dydu, DoYouDreamUp
+link: https://www.dydu.ai/en/
+startDate: 2021-07-01
+endDate: 2021-12-24
+role: Migration des pipelines CI/CD d'une instance Jenkins legacy vers une instance GitLab hébergée en
+  utilisant GitLab CI. Développement d'un bot Slack en Python pour envoyer des alertes basées sur les
+  métriques Prometheus récupérées depuis les serveurs hébergés.
+tags:
+  - Jenkins
+  - GitLab CI
+  - Ansible
+  - Python
+  - Docker

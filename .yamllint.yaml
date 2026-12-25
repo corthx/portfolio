@@ -10,3 +10,7 @@ rules:
     # before an inline comment to exactly one space, which the stock minimum of
     # 2 would then re-expand — a fight neither tool can win.
     min-spaces-from-content: 1
+  document-start:
+    # Nuxt Content reads a file starting with `---` as empty.
+    ignore:
+      - content/

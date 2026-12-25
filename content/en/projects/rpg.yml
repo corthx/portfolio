@@ -1,0 +1,12 @@
+title: Tek1 Adventure
+company: Epitech
+date: 2021-12-15
+summary: RPG game with custom Game Engine
+description: A basic RPG game built in C with CSFML. A custom Game Engine has been made for this project
+  automatically freeing resources and optimizing frame refresh.
+previewImage:
+  src: /images/projects/rpg.webp
+  alt: Screenshot of the Tek1 Adventure game
+tags:
+  - C
+  - CSFML

@@ -1,0 +1,8 @@
+title: nm/objdump
+company: Epitech
+date: 2022-03-09
+summary: Reproduction des outils CLI nm & objdump
+description: Reproduction des outils UNIX nm et objdump en utilisant le langage C et la bibliothèque standard.
+tags:
+  - C
+  - UNIX

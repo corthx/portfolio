@@ -1,0 +1,23 @@
+title: AREA51 - Reproduction IFTTT
+company: Epitech
+date: 2023-03-07
+summary: Actions automatisées basées sur des conditions d'applications tierces
+description: "L'AREA51 est un projet que j'ai réalisé en troisième année à Epitech. L'objectif était de
+  reproduire la plateforme IFTTT. Avec l'AREA51, vous pouvez lier n'importe quelle action (réception d'un
+  mail, issue créée sur GitLab...) à n'importe quelle réaction (envoyer un mail, créer une issue sur
+  GitLab...) en utilisant des variables (fournies par l'action, utilisables dans la réaction). Cinq services
+  sont pris en charge via OAuth : Microsoft, Gmail, GitHub, GitLab et Reddit (lorsque l'API était gratuite
+  :/)."
+previewImage:
+  src: /images/projects/area.webp
+  alt: Area 51 project's logo
+tags:
+  - Javascript
+  - Typescript
+  - Express
+  - React.JS
+  - React Native
+  - MongoDB
+  - Expo
+  - GitLab CI
+  - Jira

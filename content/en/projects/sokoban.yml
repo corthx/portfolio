@@ -1,0 +1,12 @@
+title: My Sokoban
+company: Epitech
+date: 2021-05-16
+summary: Sokoban
+description: Creating a Sokoban game using Ncurses. You can play on maps, create your own maps using the
+  editor. The game also include special items like bridges or portals.
+previewImage:
+  src: /images/projects/sokoban.webp
+  alt: Screenshot of my Sokoban game
+tags:
+  - C
+  - Ncurses

@@ -1,0 +1,14 @@
+title: Intern Fullstack Developer
+company: Betclic
+link: https://betclicgroup.com
+startDate: 2022-10-01
+endDate: 2023-03-31
+role: Build and maintain Back-Office application for traders to quickly detect and act on fraudulent bets.
+  With real time updates, low latency and high performance API. Configure and maintain dependencies through
+  GitHub Dependabot and Microsoft Teams.
+tags:
+  - Jenkins
+  - Angular
+  - ASP .NET
+  - MongoDB
+  - PostgreSQL

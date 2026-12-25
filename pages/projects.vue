@@ -1,5 +1,4 @@
 <script setup lang="ts">
-import type { Project } from "~/.storyblok/types/314995/storyblok-components";
 import { CustomLink } from "#components";
 
 definePageMeta({
@@ -11,7 +10,6 @@ definePageMeta({
   },
 });
 
-const sbVersion = useStoryblokVersion();
 const { locale, t } = useI18n();
 const config = useConfig();
 
@@ -26,11 +24,9 @@ useHeadSafe({
   ],
 });
 
-const projectsStories = await useStoryblokStoriesContent<Project>(
-  "projects",
-  sbVersion,
-  locale.value,
-  "content.year:desc",
+const lang = locale.value;
+const { data: projects } = await useAsyncData(`projects-${lang}`, () =>
+  queryCollection("projects").where("stem", "LIKE", `${lang}/%`).order("date", "DESC").all(),
 );
 </script>
 
@@ -57,20 +53,20 @@ const projectsStories = await useStoryblokStoriesContent<Project>(
       </thead>
       <tbody class="table-row-group">
         <tr
-          v-for="project in projectsStories"
-          :key="project._uid"
+          v-for="project in projects"
+          :key="project.id"
           class="table-row border-t border-black-light dark:border-white-dark *:p-3"
         >
           <td class="table-cell text-black-light dark:text-white-dark pl-0!">
-            <NuxtTime :datetime="project.year" :locale="locale" year="numeric" />
+            <NuxtTime :datetime="project.date" :locale="locale" year="numeric" time-zone="UTC" />
           </td>
           <td class="table-cell text-black dark:text-white whitespace-nowrap">
-            <component :is="project.link?.url ? CustomLink : 'strong'" :to="project.link?.url" target="_blank">
+            <component :is="project.link ? CustomLink : 'strong'" :to="project.link" target="_blank">
               {{ project.title }}
             </component>
           </td>
           <td class="hidden md:table-cell text-black-light dark:text-white-dark">{{ project.company }}</td>
-          <td class="hidden lg:table-cell"><TagsList :tags="project.tags?.value" /></td>
+          <td class="hidden lg:table-cell"><TagsList :tags="project.tags" /></td>
           <td v-tooltip="project.description" class="hidden sm:table-cell text-black-light dark:text-white-dark">
             {{ project.summary }}
           </td>

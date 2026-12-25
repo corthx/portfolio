@@ -1,0 +1,22 @@
+title: AREA51 - IFTTT-like
+company: Epitech
+date: 2023-03-07
+summary: Automated action based on trigger conditions with third-party apps
+description: "AREA51 is a project I've done in third year at Epitech. The goal was to reproduce the well-known
+  platform IFTTT. With AREA51, you can link any action (receiving a mail, a new issue on GitLab...) with any
+  reaction (sending a mail, creating an issue on GitLab...) using variables (provided by the action, usable in
+  the reaction). With 5 services supported using OAuth: Microsoft, Gmail, GitHub, GitLab, and Reddit (when the
+  API was free :/)."
+previewImage:
+  src: /images/projects/area.webp
+  alt: Area 51 project's logo
+tags:
+  - Javascript
+  - Typescript
+  - Express
+  - React.JS
+  - React Native
+  - MongoDB
+  - Expo
+  - GitLab CI
+  - Jira

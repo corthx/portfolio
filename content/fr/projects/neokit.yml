@@ -1,0 +1,13 @@
+title: Neokit
+link: https://github.com/Curs3W4ll/NeoKit
+date: 2023-07-31
+summary: Un plugin Neovim d'utilitaires
+description: NeoKit est un plugin Neovim écrit à 100% en Lua. Il contient une série de fonctions utilitaires
+  pour rendre la configuration du code plus explicite et significative. Je l'utilise dans ma configuration
+  personnelle de Neovim pour presque toutes les manipulations de tables.
+previewImage:
+  src: /images/projects/neokit.webp
+  alt: NeoKit logo
+tags:
+  - Lua
+  - Neovim

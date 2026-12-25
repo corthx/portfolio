@@ -30,6 +30,8 @@ sort_commits = "oldest"
 # Keep in sync with .site-patterns in .gitlab/ci/rules.gitlab-ci.yml.
 include_paths = [
   "app.vue",
+  "content.config.ts",
+  "content.schemas.ts",
   "error.vue",
   "nuxt.config.ts",
   "sentry.client.config.ts",
@@ -40,13 +42,14 @@ include_paths = [
   "assets/**",
   "components/**",
   "composables/**",
+  "content/**",
   "i18n/**",
   "layouts/**",
+  "modules/**",
   "pages/**",
   "plugins/**",
   "public/**",
   "server/**",
-  "storyblok/**",
   "volt/**",
   ".gitlab/ci/release.gitlab-ci.yml",
 ]

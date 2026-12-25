@@ -1,0 +1,15 @@
+title: Stagiaire Développeur FullStack
+company: Betclic
+link: https://betclicgroup.com
+startDate: 2022-10-01
+endDate: 2023-03-31
+role: Développement et maintenance d'une application Back-Office pour permettre aux traders de détecter
+  rapidement et d'agir sur des paris frauduleux. L'application offre des mises à jour en temps réel, une
+  faible latence et une API haute performance. Configuration et gestion des dépendances via GitHub Dependabot
+  et Microsoft Teams.
+tags:
+  - Jenkins
+  - Angular
+  - ASP .NET
+  - MongoDB
+  - PostgreSQL

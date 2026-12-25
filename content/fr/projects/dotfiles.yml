@@ -1,0 +1,17 @@
+title: Dotfiles
+link: https://github.com/Curs3W4ll/Dotfiles
+date: 2023-06-06
+summary: Mes configurations personnelles documentées avec des scripts d'installation
+description: Mes configurations personnelles pour plusieurs outils (iTerm2, ZSH, Neovim, Git). En plus de mes
+  configurations, ce dépôt contient de la documentation à ce sujet, des scripts de déploiement pour chaque
+  partie, et une explication sur la manière dont je les ai structurées. J'utilise chezmoi pour synchroniser et
+  mettre à jour ces configurations, et je maintiens ce dépôt afin que d'autres personnes puissent les
+  utiliser.
+previewImage:
+  src: /images/projects/dotfiles.webp
+  alt: My Dotfiles logo
+tags:
+  - ZSH
+  - Lua
+  - Vimscript
+  - Chezmoi

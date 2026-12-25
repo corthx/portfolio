@@ -1,0 +1,15 @@
+title: Indie Studio Bomberman
+company: Epitech
+date: 2022-06-15
+summary: Jeu 3D multijoueur Bomberman
+description: Un jeu Bomberman en 3D avec des bonus personnalisés, plusieurs cartes et des cosmétiques. Jouable
+  en solo, en duo sur le même ordinateur, et en multijoueur (LAN).
+previewImage:
+  src: /images/projects/indie-studio.webp
+  alt: Screenshot of the game main screen
+tags:
+  - C++
+  - Raylib
+  - Blender
+  - GitLab
+  - Network

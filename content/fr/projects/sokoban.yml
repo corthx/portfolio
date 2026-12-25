@@ -1,0 +1,13 @@
+title: My Sokoban
+company: Epitech
+date: 2021-05-16
+summary: Sokoban
+description: Création d'un jeu Sokoban en utilisant la Ncurses. Vous pouvez jouer sur différents niveaux et
+  créer vos propres niveaux avec l'éditeur. Le jeu inclut également des objets spéciaux comme des ponts ou des
+  portails de téléportation.
+previewImage:
+  src: /images/projects/sokoban.webp
+  alt: Screenshot of my Sokoban game
+tags:
+  - C
+  - Ncurses

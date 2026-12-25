@@ -1,0 +1,11 @@
+title: Harry Hunter
+company: Epitech
+date: 2021-01-04
+summary: Harry Hunter (Duck hunt) game
+description: First graphical project I've done, it's a simple hunter game on the Harry Potter theme.
+previewImage:
+  src: /images/projects/harry-hunter.webp
+  alt: Screenshot of the Harry Hunter game
+tags:
+  - C
+  - CSFML

@@ -1,0 +1,20 @@
+title: Intern Software Developer
+company: Betclic
+link: https://betclicgroup.com
+startDate: 2025-03-03
+endDate: 2025-06-13
+role: >-
+  Modernizing and rebuilding the gaming core of the Casino platform by replacing a legacy service with a
+  resilient, scalable, and maintainable microservices-based architecture. Handling the entire game lifecycle:
+  launching games, placing bets, resolving outcomes, across a wide range of game providers.
+
+  With over 20 third-party providers, each demanding radically different APIs, we design and maintain a
+  flexible platform that adapts to their individual protocols while translating all interactions into a
+  unified, provider-agnostic format for our internal systems
+tags:
+  - Kotlin
+  - Ktor
+  - CosmosDB
+  - Azure
+  - Jenkins
+  - Bazel

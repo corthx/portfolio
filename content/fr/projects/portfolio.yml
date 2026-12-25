@@ -1,0 +1,18 @@
+title: Portfolio - hervaud.fr
+link: https://gitlab.com/curs3_w4ll/portfolio
+date: 2024-11-21
+summary: Mon site web portfolio
+description: Mon site portfolio construit avec Nuxt.js et Storyblok. Un site responsive, rapide et léger qui
+  présente qui je suis, mon expérience et mes projets.
+previewImage:
+  src: /images/projects/portfolio.webp
+  alt: Screenshot of my portfolio website
+tags:
+  - Javascript
+  - Typescript
+  - Nuxt.JS
+  - Cypress
+  - Sentry
+  - Unleash
+  - Storyblok
+  - GitLab

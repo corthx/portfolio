@@ -1,0 +1,19 @@
+title: Software Engineer
+company: Betclic
+link: https://betclicgroup.com
+startDate: 2025-06-16
+role: >-
+  Modernizing and rebuilding the gaming core of the Casino platform by replacing a legacy service with a
+  resilient, scalable, and maintainable microservices-based architecture.
+
+  Designing and building a new Back-Office from the ground up to empower operational teams with a streamlined
+  workflow aligned with the company’s evolving vision and strategy. This tool enables teams to create, manage,
+  and test new Casino games and promotional campaigns more efficiently, improving agility and control across
+  operations.
+tags:
+  - Kotlin
+  - Ktor
+  - Azure
+  - Jenkins
+  - SQL Server
+  - AWS

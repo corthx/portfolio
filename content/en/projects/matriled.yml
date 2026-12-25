@@ -1,0 +1,13 @@
+title: MatriLED
+date: 2020-10-15
+summary: LED Matrice display controlled by mobile app
+description: MatriLED is one of the first project I've done that I really used in my everyday life. It's an
+  Arduino LED matrice set controlled by a mobile application built in React-native using Bluetooth. Write the
+  text you want to display from your phone, or choose from image preset to create the display of your dream!
+previewImage:
+  src: /images/projects/matriled.webp
+  alt: MatriLED demo
+tags:
+  - React Native
+  - Arduino
+  - Bluetooth

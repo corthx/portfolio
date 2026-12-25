@@ -26,7 +26,7 @@ The project is using [Tailwindcss v4](https://tailwindcss.com/) as css library.
 The project is using [VoltUI](https://volt.primevue.org/) as components library.  
 The project is using [Unleash](https://www.getunleash.io/) as feature flag library.  
 The project is using [Sentry](https://sentry.io/) as error management tool.  
-The project is using [Storyblok](https://www.storyblok.com/) headless CMS for content management.
+The project is using [Nuxt Content](https://content.nuxt.com/) for content management.
 
 #### Installation
 
@@ -45,18 +45,6 @@ else is a regular npm project:
 
 - Install dependencies with `npm install`
 - See a list of available commands with `npm run`, and of mise tasks with `mise tasks`
-
-If you wish to start the project either in `dev` mode or in `preview` mode with Storyblok working, you will need to create a local ssl certificate.  
-In order to do this, follow these steps:
-
-- Install the `mkcert` CLI
-- Run the following command in the project folder:
-
-```sh
-mkcert localhost
-```
-
-- You're ready to locally launch the project in https!
 
 #### Project deployment
 
@@ -83,8 +71,6 @@ If you wish to deploy the project by another way, you could follow these steps:
 | `NUXT_PUBLIC_MODE`              | `String`              | The mode the website is deployed for (`development`, `staging`, `production`...) |
 | `NUXT_PUBLIC_VERSION`           | `String`              | The version of the website deployed                                              |
 | `NUXT_PUBLIC_GTAG_ID`           | `String`, `undefined` | The Id to use to connect to Google Analytics                                     |
-| `NUXT_STORYBLOK_ACCESS_TOKEN`   | `String`, `undefined` | The access token used to connect to the StoryBlok space                          |
-| `NUXT_STORYBLOK_VERSION`        | `String`, `undefined` | The version used when getting StoryBlok stories                                  |
 | `NUXT_UNLEASH_PROXY_URL`        | `String`, `undefined` | The URL of the Unleash proxy to use                                              |
 | `NUXT_UNLEASH_PROXY_CLIENT_KEY` | `String`, `undefined` | The client key to use when connecting to the Unleash proxy                       |
 | `NUXT_BASE_URL`                 | `String`              | The base URL used by i18n                                                        |
@@ -96,17 +82,17 @@ If you wish to deploy the project by another way, you could follow these steps:
   - Build the website with `npm run build`
   - Serve the website using the tool you want
 
-#### Update StoryBlok types
+#### Update the content
 
-This project is using [StoryBlok](https://www.storyblok.com) to retrieve its content from a headless CSM.
+The content lives in `content/<locale>`, with one file per locale for each entry. Its fields are defined in
+`content.schemas.ts`.
 
-StoryBlok is used acrosse the project to retrieve data, and as the project is using Typescript, we need a way to type the data returned by the CSM.  
-In order to do this, we're using the StoryBlok CLI to generate schemas used for typing.
+- Add an experience or a project by creating a file with the same name in each locale
+- Choose the projects shown on the home page, and their order, in `content/projects-preview.yml`
+- Put the preview images in `public/images/projects`
 
-To update the types according to the architecture used in the StoryBlok space, follow these steps:
-
-- Ensure you're logged in using `npm run storyblok:login`
-- Update generated types using `npm run storyblok:updatetypes`
+The build fails if a YAML file has a missing, unknown or invalid field, if an entry is missing in a locale, or if
+`projects-preview.yml` lists an unknown project.
 
 #### Git hooks
 

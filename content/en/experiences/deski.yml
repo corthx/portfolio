@@ -1,0 +1,18 @@
+title: Intern Software Developer
+company: Deski
+link: https://www.heartfocus.ai
+startDate: 2023-04-03
+endDate: 2023-08-25
+role: Building a mobile application to help healthcare professionals in performing AI-powered heart scans.
+  Featuring a background playback of heart imagery and AI-driven predictive guidance to enhance diagnostics
+  quality. Working closely with multiple teams including designers, data scientists, and healthcare
+  professionals. Implemented in C++ using QML for user interface, delivering a lightweight and
+  high-performance application.
+tags:
+  - C++
+  - QT
+  - QML
+  - Docker
+  - Cross-platform
+  - BitBucket
+  - Jira

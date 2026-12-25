@@ -1,0 +1,13 @@
+title: MyRadar
+company: Epitech
+date: 2021-02-16
+summary: Simulateur de collisions entre avions
+description: Simulation d'avions se déplaçant dans différentes directions à différentes vitesses. Les avions
+  peuvent entrer en collision s'ils ne sont pas dans le rayon d'action d'une tour de contrôle. Les collisions
+  sont efficacement détectées en utilisant un algorithme "quad tree".
+previewImage:
+  src: /images/projects/my-radar.webp
+  alt: Screenshot of the simulator
+tags:
+  - C
+  - CSFML

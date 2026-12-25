@@ -1,0 +1,19 @@
+title: Stagiaire Développeur logiciel
+company: Deski
+link: https://www.heartfocus.ai
+startDate: 2023-04-03
+endDate: 2023-08-25
+role: Développement d'une application mobile destinée à aider les professionnels de santé à réaliser des
+  échographies cardiaques assistées par l'IA. L'application inclut la lecture en arrière-plan d'images
+  cardiaques et une assistance alimentée par un modèle prédictif pour améliorer la qualité des diagnostics.
+  Collaboration étroite avec plusieurs équipes, notamment des designers, des data scientists et des
+  professionnels de santé. Développée en C++ avec QML pour l'interface utilisateur, offrant une application
+  légère et performante.
+tags:
+  - C++
+  - QT
+  - QML
+  - Docker
+  - Cross-platform
+  - BitBucket
+  - Jira

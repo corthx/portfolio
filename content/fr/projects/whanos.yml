@@ -1,0 +1,15 @@
+title: Whanos
+company: Epitech
+date: 2023-02-27
+summary: Déploiement automatique de projects Git sur un cluster Kubernetes
+description: Le Whanos est un projet que j'ai réalisé en troisième année à Epitech. Il permet d'enregistrer un
+  projet Git public ou privé en utilisant un job freestyle Jenkins. Lors d'un push sur ce project, Whanos
+  détecte automatiquement le langage utilisé, le compile en utilisant une image standalone ou une image
+  personnalisée si spécifiée. L'image compilée est ensuite stockée dans un registre Docker sur GitLab et
+  déployée automatiquement sur un cluster Kubernetes.
+tags:
+  - Kubernetes
+  - Docker
+  - Jenkins
+  - Ansible
+  - GitLab CI

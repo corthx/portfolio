@@ -1,7 +1,6 @@
 import tailwindcss from "@tailwindcss/vite";
 
 export default defineNuxtConfig({
-  ssr: process.env.NUXT_CONFIG_SSR == "true" ? true : process.env.NUXT_CONFIG_SSR === "false" ? false : undefined,
   devtools: {
     enabled: true,
     timeline: {
@@ -14,7 +13,6 @@ export default defineNuxtConfig({
       mode: "development",
       version: process.env.NUXT_PUBLIC_VERSION || "development",
       baseUrl: process.env.NUXT_BASE_URL || "https://hervaud.fr",
-      storyblokVersion: process.env.NUXT_STORYBLOK_VERSION || "published",
       unleashProxyUrl: process.env.NUXT_UNLEASH_PROXY_URL,
       unleashProxySecret: process.env.NUXT_UNLEASH_PROXY_CLIENT_KEY,
       i18n: {
@@ -33,7 +31,7 @@ export default defineNuxtConfig({
     "@nuxt/eslint",
     "@sentry/nuxt/module",
     "nuxt-gtag",
-    "@storyblok/nuxt",
+    "@nuxt/content",
     "@nuxt/devtools",
     "@nuxtjs/sitemap",
     "@nuxtjs/robots",
@@ -70,14 +68,9 @@ export default defineNuxtConfig({
       },
     },
   },
-  storyblok: {
-    accessToken: process.env.NUXT_STORYBLOK_ACCESS_TOKEN,
-    bridge: true,
-    devtools: true,
-  },
-  image: {
-    storyblok: {
-      baseURL: "https://a.storyblok.com",
+  content: {
+    experimental: {
+      sqliteConnector: "native",
     },
   },
   site: {
