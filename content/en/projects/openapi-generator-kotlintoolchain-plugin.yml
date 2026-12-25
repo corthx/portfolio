@@ -1,0 +1,15 @@
+title: OpenAPI Generator plugin
+link: https://gitlab.com/corthx/openapi-generator-kotlintoolchain-plugin
+date: 2026-05-25
+summary: OpenAPI Generator plugin for Kotlin Toolchain
+description: A plugin for Kotlin Toolchain, JetBrains' build tool for Kotlin, that integrates OpenAPI Generator
+  into the build. It generates API clients, servers, and models from a local or remote OpenAPI specification,
+  and automatically registers them as sources of the project, without any manual wiring.
+previewImage:
+  src: /images/projects/openapi-generator-kotlintoolchain-plugin.webp
+  alt: OpenAPI Generator plugin name above an example of its configuration
+tags:
+  - Kotlin
+  - Kotlin Toolchain
+  - OpenAPI
+  - GitLab CI
