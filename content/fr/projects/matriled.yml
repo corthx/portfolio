@@ -7,7 +7,7 @@ description: MatriLED est l'un des premiers projets que j'ai réalisés et que j
   choisissez parmi des images prédéfinies pour créer l'affichage de vos rêves !
 previewImage:
   src: /images/projects/matriled.webp
-  alt: MatriLED demo
+  alt: Démonstration de MatriLED
 tags:
   - React Native
   - Arduino

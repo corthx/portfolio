@@ -6,7 +6,7 @@ description: Un jeu Bomberman en 3D avec des bonus personnalisés, plusieurs car
   en solo, en duo sur le même ordinateur, et en multijoueur (LAN).
 previewImage:
   src: /images/projects/indie-studio.webp
-  alt: Screenshot of the game main screen
+  alt: Capture d'écran de l'écran principal du jeu
 tags:
   - C++
   - Raylib

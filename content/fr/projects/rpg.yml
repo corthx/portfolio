@@ -6,7 +6,7 @@ description: Un jeu RPG développé en C avec la CSFML. Un moteur de jeu personn
   libérant automatiquement les ressources et optimisant le rafraîchissement des images.
 previewImage:
   src: /images/projects/rpg.webp
-  alt: Screenshot of the Tek1 Adventure game
+  alt: Capture d'écran du jeu Tek1 Adventure
 tags:
   - C
   - CSFML

@@ -1,19 +1,35 @@
-title: Stagiaire Développeur FullStack
+title: Ingénieur Logiciel
 company: Betclic
 link: https://betclicgroup.com
 startDate: 2025-06-16
 role: >-
-  Modernisation et reconstruction de la partie gaming de la plateforme Casino en remplaçant un service legacy
-  par une architecture basée sur des microservices, résiliente, scalable et maintenable. Gestion de l’ensemble
-  du cycle de vie : lancement des jeux, placement des mises, récupération des gains.
+  Modernisation et reconstruction de zéro de la partie gaming de la plateforme Casino avec des services Kotlin
+  sur Azure, en remplaçant un service legacy par une architecture basée sur des microservices, résiliente,
+  scalable et maintenable. Développement du nouveau lobby Casino façon Netflix, proposant un contenu entièrement
+  personnalisé grâce à un modèle de recommandation IA, et conception des fondations d'un studio de jeux de
+  casino interne pour réduire la dépendance aux fournisseurs de jeux tiers.
 
-  Avec plus de 20 fournisseurs tiers, chacun demandant des API radicalement différentes, conception et
-  maintenance une plateforme flexible qui s’adapte à leurs protocoles spécifiques tout en traduisant toutes
-  les interactions dans un format unifié et indépendant des fournisseurs pour les systèmes internes.
+  Conception et développement d'un nouveau Back-Office de zéro pour offrir aux équipes opérationnelles un
+  workflow simplifié, aligné avec la vision et la stratégie de l'entreprise. Cet outil permet aux équipes de
+  créer, gérer et tester plus efficacement de nouveaux jeux Casino et campagnes promotionnelles, améliorant
+  l'agilité et le contrôle des opérations.
+
+  Harmonisation des pratiques d'ingénierie sur le domaine Casino (~45 développeurs) avec des Architecture
+  Decision Records, publiés à la fois comme référence web et comme contexte pour un agent IA qui relit chaque
+  pull request. Création de bibliothèques Kotlin partagées pour supprimer le code dupliqué entre les services
+  Casino, et migration de la CI/CD Casino de Jenkins vers GitHub Actions avec des actions et workflows
+  réutilisables partagés.
+
+  Animation de la guilde Kotlin de l'entreprise (~150 développeurs) pour définir des conventions et des outils
+  communs. Astreinte sur les services Casino en production : gestion des incidents et analyse des causes
+  racines.
 tags:
   - Kotlin
   - Ktor
   - CosmosDB
   - Azure
   - Jenkins
+  - GitHub Actions
   - Bazel
+  - SQL Server
+  - AWS

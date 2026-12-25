@@ -7,7 +7,7 @@ description: Création d'un jeu Sokoban en utilisant la Ncurses. Vous pouvez jou
   portails de téléportation.
 previewImage:
   src: /images/projects/sokoban.webp
-  alt: Screenshot of my Sokoban game
+  alt: Capture d'écran de mon jeu Sokoban
 tags:
   - C
   - Ncurses

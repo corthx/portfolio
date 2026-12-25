@@ -5,7 +5,7 @@ summary: Jeu Harry Hunter (Duck hunt)
 description: Mon premier projet graphique, un jeu dans le style "Duck Hunt" sur le thème d'Harry Potter.
 previewImage:
   src: /images/projects/harry-hunter.webp
-  alt: Screenshot of the Harry Hunter game
+  alt: Capture d'écran du jeu Harry Hunter
 tags:
   - C
   - CSFML

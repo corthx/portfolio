@@ -7,7 +7,7 @@ description: Simulation d'avions se déplaçant dans différentes directions à 
   sont efficacement détectées en utilisant un algorithme "quad tree".
 previewImage:
   src: /images/projects/my-radar.webp
-  alt: Screenshot of the simulator
+  alt: Capture d'écran du simulateur
 tags:
   - C
   - CSFML

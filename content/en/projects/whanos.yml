@@ -5,7 +5,7 @@ summary: Automatic Git projects deployment on Kube cluster
 description: Whanos is a project I've done in third year at Epitech. You can register a public or private Git
   project using a Jenkins freestyle job, Whanos will then listen for every push on this project, automatically
   detect which language is using the project, build it using a standalone image, or a custom image if
-  specified. The builded image will then be stored on a Docker registry on GitLab and automatically deployed
+  specified. The built image will then be stored on a Docker registry on GitLab and automatically deployed
   on a Kubernetes cluster.
 tags:
   - Kubernetes

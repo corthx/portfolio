@@ -9,7 +9,7 @@ role: >-
   du cycle de vie : lancement des jeux, placement des mises, récupération des gains.
 
   Avec plus de 20 fournisseurs tiers, chacun demandant des API radicalement différentes, conception et
-  maintenance une plateforme flexible qui s’adapte à leurs protocoles spécifiques tout en traduisant toutes
+  maintenance d'une plateforme flexible qui s’adapte à leurs protocoles spécifiques tout en traduisant toutes
   les interactions dans un format unifié et indépendant des fournisseurs pour les systèmes internes.
 tags:
   - Kotlin

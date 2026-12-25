@@ -3,17 +3,31 @@ company: Betclic
 link: https://betclicgroup.com
 startDate: 2025-06-16
 role: >-
-  Modernizing and rebuilding the gaming core of the Casino platform by replacing a legacy service with a
-  resilient, scalable, and maintainable microservices-based architecture.
+  Modernizing and rebuilding the gaming core of the Casino platform from scratch with Kotlin services on Azure,
+  replacing a legacy service with a resilient, scalable, and maintainable microservices-based architecture.
+  Building the new Netflix-style Casino lobby, serving fully personalized content from an AI recommendation
+  model, and designing the foundations of an in-house casino game studio to reduce dependence on third-party
+  game providers.
 
   Designing and building a new Back-Office from the ground up to empower operational teams with a streamlined
   workflow aligned with the company’s evolving vision and strategy. This tool enables teams to create, manage,
   and test new Casino games and promotional campaigns more efficiently, improving agility and control across
   operations.
+
+  Aligning engineering practices across the Casino domain (~45 developers) with Architecture Decision Records,
+  published both as a web reference and as context for an AI agent that reviews every pull request. Creating
+  shared Kotlin libraries to remove duplicated code across Casino services, and migrating the Casino CI/CD from
+  Jenkins to GitHub Actions with shared reusable actions and workflows.
+
+  Leading the company-wide Kotlin guild (~150 developers) to define shared conventions and tooling. On call for
+  the production Casino services, handling incident response and root-cause analysis.
 tags:
   - Kotlin
   - Ktor
+  - CosmosDB
   - Azure
   - Jenkins
+  - GitHub Actions
+  - Bazel
   - SQL Server
   - AWS

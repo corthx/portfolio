@@ -1,5 +1,5 @@
 title: Dotfiles
-link: https://github.com/Curs3W4ll/Dotfiles
+link: https://github.com/corthx/Dotfiles
 date: 2023-06-06
 summary: Mes configurations personnelles documentées avec des scripts d'installation
 description: Mes configurations personnelles pour plusieurs outils (iTerm2, ZSH, Neovim, Git). En plus de mes
@@ -9,7 +9,7 @@ description: Mes configurations personnelles pour plusieurs outils (iTerm2, ZSH,
   utiliser.
 previewImage:
   src: /images/projects/dotfiles.webp
-  alt: My Dotfiles logo
+  alt: Logo de mes Dotfiles
 tags:
   - ZSH
   - Lua

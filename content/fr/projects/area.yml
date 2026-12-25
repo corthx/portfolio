@@ -10,7 +10,7 @@ description: "L'AREA51 est un projet que j'ai réalisé en troisième année à 
   :/)."
 previewImage:
   src: /images/projects/area.webp
-  alt: Area 51 project's logo
+  alt: Logo du projet Area 51
 tags:
   - Javascript
   - Typescript

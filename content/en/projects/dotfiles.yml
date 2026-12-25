@@ -1,11 +1,11 @@
 title: Dotfiles
-link: https://github.com/Curs3W4ll/Dotfiles
+link: https://github.com/corthx/Dotfiles
 date: 2023-06-06
 summary: Personal configurations with documentation and installers
 description: My personal configuration for multiple tools I use (iTerm2, ZSH shell, Neovim, Git). Beside my
   configurations, this repository contains documentation about it, deployment scripts for individual parts,
   and an explanation about why I structured it like that. I'm using chezmoi to synchronize and update these
-  configuration, and I maintain this repository so other people can use them.
+  configurations, and I maintain this repository so other people can use them.
 previewImage:
   src: /images/projects/dotfiles.webp
   alt: My Dotfiles logo
