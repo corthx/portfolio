@@ -5,7 +5,13 @@ export const schemas = {
     name: z.string(),
     job: z.string(),
     description: z.string(),
-    links: z.array(z.strictObject({ name: z.string(), url: z.string(), icon: z.string() })),
+    links: z.array(
+      z.strictObject({
+        name: z.string(),
+        url: z.string(),
+        icon: z.enum(["gitlab", "github", "linkedin", "bambu-lab", "email"]),
+      }),
+    ),
   }),
   experiences: z.strictObject({
     title: z.string(),

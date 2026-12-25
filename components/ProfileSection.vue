@@ -20,7 +20,7 @@ defineProps<{
     <NavBar class="invisible lg:visible" />
     <div class="flex gap-5 pt-3">
       <NuxtLink v-for="link in profile.links" :key="link.url" :to="link.url" target="_blank" data-test="social-link">
-        <SvgIcon :icon="link.icon" :title="link.name" />
+        <ProfileLinkIcon :icon="link.icon" :title="link.name" />
       </NuxtLink>
     </div>
   </div>

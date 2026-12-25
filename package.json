@@ -48,6 +48,7 @@
     "vue-router": "5.5.1"
   },
   "devDependencies": {
+    "@fortawesome/free-brands-svg-icons": "7.3.1",
     "@fortawesome/free-solid-svg-icons": "7.3.1",
     "@nuxt/eslint": "1.17.0",
     "@types/node": "24.19.5",
