@@ -56,6 +56,9 @@ export default defineNuxtConfig({
     plugins: [tailwindcss()],
   },
   css: ["~/assets/css/main.css"],
+  fonts: {
+    families: [{ name: "Merriweather Sans", weights: ["300 800"], styles: ["normal"] }],
+  },
   sentry: {
     sourceMapsUploadOptions: {
       org: "hvconnect",

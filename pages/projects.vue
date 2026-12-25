@@ -39,11 +39,11 @@ const { data: projects } = await useAsyncData(`projects-${lang}`, () =>
         data-test="back-button"
         >Corentin Hervaud</NuxtLinkLocale
       >
-      <h1 class="text-4xl font-bold first-letter:uppercase">{{ $t("allProjects") }}</h1>
+      <h1 class="text-4xl font-extrabold text-black dark:text-white first-letter:uppercase">{{ $t("allProjects") }}</h1>
     </div>
     <table class="w-full table table-auto text-left">
-      <thead class="table-header-group sticky top-0" data-test="header-row">
-        <tr class="table-row *:p-3 text-sm whitespace-nowrap backdrop-blur-sm">
+      <thead class="table-header-group sticky top-0 z-1 backdrop-blur-md" data-test="header-row">
+        <tr class="table-row *:p-3 text-sm whitespace-nowrap text-black dark:text-white">
           <th class="table-cell !pl-0 first-letter:uppercase">{{ $t("year") }}</th>
           <th class="table-cell first-letter:uppercase">{{ $t("project") }}</th>
           <th class="hidden md:table-cell first-letter:uppercase">{{ $t("madeAt") }}</th>
@@ -55,9 +55,9 @@ const { data: projects } = await useAsyncData(`projects-${lang}`, () =>
         <tr
           v-for="project in projects"
           :key="project.id"
-          class="table-row border-t border-black-light dark:border-white-dark *:p-3"
+          class="table-row border-t border-blue/30 *:px-3 *:py-4 align-baseline"
         >
-          <td class="table-cell text-black-light dark:text-white-dark pl-0!">
+          <td class="table-cell text-black-light dark:text-white-dark text-sm tabular-nums pl-0!">
             <NuxtTime :datetime="project.date" :locale="locale" year="numeric" time-zone="UTC" />
           </td>
           <td class="table-cell text-black dark:text-white whitespace-nowrap">
@@ -65,9 +65,12 @@ const { data: projects } = await useAsyncData(`projects-${lang}`, () =>
               {{ project.title }}
             </component>
           </td>
-          <td class="hidden md:table-cell text-black-light dark:text-white-dark">{{ project.company }}</td>
+          <td class="hidden md:table-cell text-sm text-black-light dark:text-white-dark">{{ project.company }}</td>
           <td class="hidden lg:table-cell"><TagsList :tags="project.tags" /></td>
-          <td v-tooltip="project.description" class="hidden sm:table-cell text-black-light dark:text-white-dark">
+          <td
+            v-tooltip="project.description"
+            class="hidden sm:table-cell text-sm text-black-light dark:text-white-dark"
+          >
             {{ project.summary }}
           </td>
         </tr>

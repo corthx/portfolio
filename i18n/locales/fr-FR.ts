@@ -31,7 +31,7 @@ export default {
     },
     description: {
       default:
-        "Corentin Hervaud est un Ingénieur FullStack spécialisé dans la création de sites web et de logiciels innovants et modernes en utilisant les technologies les plus récentes.",
+        "Corentin Hervaud est un Ingénieur Logiciel spécialisé dans la création de sites web et de logiciels innovants et modernes en utilisant les technologies les plus récentes.",
       projects: "Un aperçu complet des différents projets réalisés par Corentin Hervaud.",
     },
   },

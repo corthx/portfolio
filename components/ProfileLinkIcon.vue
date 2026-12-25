@@ -9,11 +9,11 @@ const faBambuLab: IconDefinition = {
   prefix: "fak",
   iconName: "bambu-lab" as IconName,
   icon: [
-    20,
+    14,
     18,
     [],
     "",
-    "M7.39 18h6.4V9.25L7.39 6.72ZM7.39 0v5.64l6.4 2.53V0ZM0 0v11.28l6.4-2.53V0ZM0 18h6.4V9.83L0 12.36ZM18.07.63v1.53l1.6-.62V.01Z",
+    "M7.39 18h6.4V9.25L7.39 6.72ZM7.39 0v5.64l6.4 2.53V0ZM0 0v11.28l6.4-2.53V0ZM0 18h6.4V9.83L0 12.36Z",
   ],
 };
 
@@ -34,7 +34,7 @@ defineProps<{
 <template>
   <span class="sr-only">{{ title }}</span>
   <font-awesome
-    class="text-2xl text-black-light dark:text-white-dark hover:text-black dark:hover:text-white"
+    class="text-2xl text-black-light dark:text-white-dark transition-colors hover:text-primary-600 dark:hover:text-primary"
     :icon="icons[icon]"
     :title="title"
   />

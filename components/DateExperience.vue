@@ -39,7 +39,7 @@ const endFormat = computed(() => {
 
 <template>
   <div>
-    <strong>
+    <strong class="font-semibold">
       <NuxtTime v-if="start" v-bind="startFormat" :datetime="start" :locale="locale" time-zone="UTC" />
       -
       <NuxtTime v-if="end && end < new Date()" v-bind="endFormat" :datetime="end" :locale="locale" time-zone="UTC" />

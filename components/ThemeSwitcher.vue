@@ -11,31 +11,35 @@ withDefaults(
 );
 
 const colorMode = useColorMode();
-const { state, next } = useCycleList(["system", "dark", "light"] as const, { initialValue: colorMode.preference });
-
-watchEffect(() => (colorMode.preference = state.value));
-
-const themeIcon = computed(() => {
-  switch (colorMode.preference) {
-    case "dark":
-      return faMoon;
-    case "light":
-      return faSun;
-    case "system":
-    default:
-      return faDisplay;
-  }
-});
+const themes = [
+  { name: "system", icon: faDisplay },
+  { name: "light", icon: faSun },
+  { name: "dark", icon: faMoon },
+];
 </script>
 
 <template>
-  <div v-if="show">
-    <p class="font-bold">
-      <span class="capitalize">{{ $t("theme.theme") }}</span>
-    </p>
-    <div class="pl-3 flex items-center gap-2 cursor-pointer" data-test="change-theme-button" @click="next()">
-      <font-awesome :icon="themeIcon" />
-      <p class="first-letter:uppercase underline" data-test="theme-name">{{ $t(`theme.${state}`) }}</p>
+  <div v-if="show" class="space-y-2">
+    <p class="text-xs font-bold tracking-wide uppercase">{{ $t("theme.theme") }}</p>
+    <div class="flex gap-1 rounded-lg bg-blue/12 dark:bg-blue/25 p-1">
+      <button
+        v-for="{ name, icon } in themes"
+        :key="name"
+        class="flex h-7 flex-1 cursor-pointer items-center justify-center rounded-md text-sm transition-colors"
+        :class="
+          colorMode.preference === name
+            ? 'bg-blue-dark dark:bg-blue-light text-white dark:text-black'
+            : 'hover:text-primary-600 dark:hover:text-primary'
+        "
+        :aria-label="$t(`theme.${name}`)"
+        :aria-pressed="colorMode.preference === name"
+        :title="$t(`theme.${name}`)"
+        :data-test="`theme-${name}`"
+        type="button"
+        @click="colorMode.preference = name"
+      >
+        <font-awesome :icon="icon" />
+      </button>
     </div>
   </div>
 </template>

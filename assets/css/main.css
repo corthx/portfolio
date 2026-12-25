@@ -5,28 +5,39 @@
 
 @theme {
   --color-*: initial;
-  --color-primary-50: #fcf6fe;
-  --color-primary-100: #f6ebfc;
-  --color-primary-200: #efdbf9;
-  --color-primary-300: #e3bef4;
-  --color-primary-400: #d294ec;
-  --color-primary-500: #c980e6;
-  --color-primary-600: #ad4bd2;
-  --color-primary-700: #9639b7;
-  --color-primary-800: #7d3396;
-  --color-primary-900: #5f4a66;
-  --color-primary-950: #3a333d;
+  --color-primary-50: #fef5fb;
+  --color-primary-100: #fce8f4;
+  --color-primary-200: #f9d0e8;
+  --color-primary-300: #f3acd6;
+  --color-primary-400: #ea85c5;
+  --color-primary-500: #e061b4;
+  --color-primary-600: #ba3088;
+  --color-primary-700: #982a72;
+  --color-primary-800: #7a245d;
+  --color-primary-900: #5c1f48;
+  --color-primary-950: #3a122d;
+  --color-blue-light: #aab5ff;
+  --color-blue: #526cdd;
+  --color-blue-dark: #4059cc;
+  --color-mint: #97ddb8;
+  --color-white: #f3f4ff;
+  --color-white-dark: #c9cde8;
+  --color-black: #1f1d3d;
+  --color-black-light: #4d4b69;
   --font-sans:
     "Merriweather Sans", ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol",
     "Noto Color Emoji";
+  --animate-gradient: gradient 8s ease-in-out infinite alternate;
+
+  @keyframes gradient {
+    to {
+      background-position: 100% 0;
+    }
+  }
 }
 
 @theme inline {
   --color-primary: var(--color-primary-500);
-  --color-white: var(--color-primary-100);
-  --color-white-dark: var(--color-primary-100);
-  --color-black: var(--color-primary-950);
-  --color-black-light: var(--color-primary-900);
 }
 
 /* Primary and Surface Palettes */
@@ -110,21 +121,32 @@
 
 @layer base {
   html {
+    background:
+      radial-gradient(60vmax circle at 100% 0%, rgb(224 97 180 / 0.07), transparent),
+      radial-gradient(60vmax circle at 0% 100%, rgb(82 108 221 / 0.09), transparent), linear-gradient(#fcfcff, #fcfcff);
+    background-attachment: fixed;
     @apply text-black-light;
-    @apply dark:text-white;
+    @apply dark:text-white-dark;
     @apply overscroll-none;
     @apply scroll-smooth;
-    @apply bg-fixed;
-    @apply bg-gradient-to-tr;
-    @apply from-primary-100;
-    @apply to-primary-400;
-    @apply dark:from-primary-800;
-    @apply dark:to-primary-900;
     @apply font-light;
     @apply selection:bg-primary;
     @apply selection:text-black;
   }
+  html.dark {
+    background-image:
+      radial-gradient(60vmax circle at 100% 0%, rgb(224 97 180 / 0.16), transparent),
+      radial-gradient(60vmax circle at 0% 100%, rgb(82 108 221 / 0.28), transparent),
+      linear-gradient(135deg, #0f1226, #1b1035);
+  }
   body {
     @apply overscroll-none;
+  }
+  :focus-visible {
+    @apply outline-2;
+    @apply outline-offset-4;
+    @apply outline-primary-600;
+    @apply dark:outline-primary;
+    @apply rounded-xs;
   }
 }

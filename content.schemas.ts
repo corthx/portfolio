@@ -3,6 +3,7 @@ import { z } from "zod";
 export const schemas = {
   profile: z.strictObject({
     name: z.string(),
+    handle: z.string(),
     job: z.string(),
     description: z.string(),
     links: z.array(

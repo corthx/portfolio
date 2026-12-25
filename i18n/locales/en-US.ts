@@ -31,7 +31,7 @@ export default {
     },
     description: {
       default:
-        "Corentin Hervaud is a FullStack Engineer specializing in creating innovative and modern websites and software using the latest technologies.",
+        "Corentin Hervaud is a Software Engineer specializing in creating innovative and modern websites and software using the latest technologies.",
       projects: "A complete overview of the various projects completed by Corentin Hervaud.",
     },
   },

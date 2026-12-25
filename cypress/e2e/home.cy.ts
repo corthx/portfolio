@@ -119,13 +119,13 @@ describe("Displaying home page", () => {
       it("should change language when selecting", () => {
         cy.getByData("eyes").click();
 
-        cy.getByData("lang-en").should("have.class", "underline");
-        cy.getByData("lang-fr").should("not.have.class", "underline");
+        cy.getByData("lang-en").should("have.attr", "aria-current", "true");
+        cy.getByData("lang-fr").should("not.have.attr", "aria-current");
 
         cy.getByData("lang-fr").click();
 
-        cy.getByData("lang-en").should("not.have.class", "underline");
-        cy.getByData("lang-fr").should("have.class", "underline");
+        cy.getByData("lang-en").should("not.have.attr", "aria-current");
+        cy.getByData("lang-fr").should("have.attr", "aria-current", "true");
         cy.getCookie("i18n_redirected").should("have.property", "value", "fr");
         cy.location("pathname").should("eq", "/fr");
       });
@@ -135,8 +135,8 @@ describe("Displaying home page", () => {
         cy.visit("/");
         cy.wait("@unleash");
 
-        cy.getByData("lang-en").should("not.have.class", "underline");
-        cy.getByData("lang-fr").should("have.class", "underline");
+        cy.getByData("lang-en").should("not.have.attr", "aria-current");
+        cy.getByData("lang-fr").should("have.attr", "aria-current", "true");
         cy.getCookie("i18n_redirected").should("have.property", "value", "fr");
         cy.location("pathname").should("eq", "/fr");
       });
@@ -146,12 +146,12 @@ describe("Displaying home page", () => {
       it("should change theme when selecting", () => {
         cy.getByData("eyes").click();
 
-        cy.getByData("theme-name").should("have.text", "system");
-        cy.getByData("change-theme-button").click();
-        cy.getByData("theme-name").should("have.text", "dark");
+        cy.getByData("theme-system").should("have.attr", "aria-pressed", "true");
+        cy.getByData("theme-dark").click();
+        cy.getByData("theme-dark").should("have.attr", "aria-pressed", "true");
         cy.get("html").should("have.class", "dark");
-        cy.getByData("change-theme-button").click();
-        cy.getByData("theme-name").should("have.text", "light");
+        cy.getByData("theme-light").click();
+        cy.getByData("theme-light").should("have.attr", "aria-pressed", "true");
         cy.get("html").should("have.class", "light");
       });
     });

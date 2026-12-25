@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Social preview</title>
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Merriweather+Sans:wght@300..800&display=block"
+    />
+    <style>
+      body {
+        box-sizing: border-box;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        width: 1200px;
+        height: 630px;
+        margin: 0;
+        padding: 0 80px;
+        overflow: hidden;
+        font-family: "Merriweather Sans", sans-serif;
+        color: #c9cde8;
+        background:
+          radial-gradient(720px circle at 100% 0%, rgb(224 97 180 / 0.2), transparent),
+          radial-gradient(720px circle at 0% 100%, rgb(82 108 221 / 0.32), transparent),
+          linear-gradient(135deg, #0f1226, #1b1035);
+      }
+      p,
+      h1 {
+        margin: 0;
+      }
+      .prompt {
+        font:
+          28px ui-monospace,
+          Menlo,
+          monospace;
+        color: #97ddb8;
+      }
+      h1 {
+        width: fit-content;
+        margin: 20px 0 8px;
+        font-size: 82px;
+        font-weight: 800;
+        line-height: 1.2;
+        white-space: nowrap;
+        color: transparent;
+        background: linear-gradient(to right, #97ddb8, #e061b4, #7b8cff);
+        background-clip: text;
+      }
+      .job {
+        font-size: 44px;
+        font-weight: 500;
+        color: #f3f4ff;
+      }
+      .url {
+        margin-top: 56px;
+        font-size: 28px;
+      }
+      img {
+        width: 250px;
+      }
+    </style>
+  </head>
+  <body>
+    <div>
+      <p class="prompt">~/corthx $ whoami</p>
+      <h1>Corentin Hervaud</h1>
+      <p class="job">Software Engineer</p>
+      <p class="url">hervaud.fr</p>
+    </div>
+    <img src="../public/favicon.svg" alt="" />
+  </body>
+</html>

@@ -8,6 +8,6 @@ defineProps<{
 
 <template>
   <div data-test="about">
-    <ContentRenderer class="space-y-5 text-black-light dark:text-white-dark" :value="about" />
+    <ContentRenderer class="space-y-5 leading-relaxed text-black-light dark:text-white-dark" :value="about" />
   </div>
 </template>

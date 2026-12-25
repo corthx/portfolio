@@ -1,5 +1,6 @@
 name: Corentin Hervaud
-job: Ingénieur FullStack
+handle: corthx
+job: Ingénieur Logiciel
 description: Je crée des outils rapides et innovants en utilisant les dernières technologies.
 links:
   - name: GitLab
@@ -12,7 +13,7 @@ links:
     url: https://www.linkedin.com/in/corentin-hervaud/
     icon: linkedin
   - name: BambuLab
-    url: https://makerworld.com/en/@curs3w4ll
+    url: https://makerworld.com/en/@corthx
     icon: bambu-lab
   - name: Envoyez-moi un email
     url: mailto:contact@hervaud.fr

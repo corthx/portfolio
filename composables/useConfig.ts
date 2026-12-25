@@ -13,7 +13,7 @@ export const useConfig = () => {
       },
       image: "https://hervaud.fr/og-image.png",
       url: useRuntimeConfig().public.baseUrl,
-      color: "#C980E6",
+      color: "#E061B4",
     },
   };
 };

@@ -19,8 +19,8 @@ onMounted(() => {
 
 <template>
   <div class="h-20 w-10 overflow-clip relative">
-    <div class="absolute bg-black w-12 h-12 rounded-r-full left-0 top-0 -translate-x-1/3"></div>
-    <div class="absolute bg-black w-12 h-12 rounded-r-full left-0 bottom-0 -translate-x-1/3"></div>
+    <div class="absolute bg-black dark:bg-blue w-12 h-12 rounded-r-full left-0 top-0 -translate-x-1/3"></div>
+    <div class="absolute bg-black dark:bg-blue w-12 h-12 rounded-r-full left-0 bottom-0 -translate-x-1/3"></div>
     <div class="absolute bg-white w-8 h-10 rounded-r-full left-0 top-0 mt-1 -translate-x-1/3"></div>
     <div class="absolute bg-white w-8 h-10 rounded-r-full left-0 bottom-0 mb-1 -translate-x-1/3"></div>
     <div

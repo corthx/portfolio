@@ -21,8 +21,8 @@ interface Props extends /* @vue-ignore */ TagProps {}
 defineProps<Props>();
 
 const theme = ref<TagPassThroughOptions>({
-  root: `inline-flex items-center justify-center text-sm font-bold py-1 px-2 rounded-md gap-1 p-rounded:rounded-2xl
-        bg-primary-100 dark:bg-primary-500/15 text-primary-700 dark:text-primary-300
+  root: `inline-flex items-center justify-center text-xs font-medium py-1 px-2.5 rounded-md gap-1 p-rounded:rounded-2xl
+        bg-blue/12 dark:bg-blue/25 text-blue-dark dark:text-blue-light
         p-success:bg-green-100 dark:p-success:bg-green-500/15 p-success:text-green-700 dark:p-success:text-green-300
         p-info:bg-sky-100 dark:p-info:bg-sky-500/15 p-info:text-sky-700 dark:p-info:text-sky-300
         p-warn:bg-orange-100 dark:p-warn:bg-orange-500/15 p-warn:text-orange-700 dark:p-warn:text-orange-300
