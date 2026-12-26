@@ -11,6 +11,9 @@ deps-digest:
   extends:
     - .default-retry
     - .not-interruptible
+  environment:
+    name: deps-digest
+    action: access
   rules:
     - !reference [".deps-digest:rules", rules]
   before_script:
