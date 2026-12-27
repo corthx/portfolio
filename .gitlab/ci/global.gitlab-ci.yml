@@ -54,7 +54,7 @@ variables:
 # entrypoint: [""] for the same reason as the default image above.
 .renovate-image:
   image:
-    name: renovate/renovate:44.257.7
+    name: renovate/renovate:45.44.5
     entrypoint: [""]
 
 .glab-image:
