@@ -3,6 +3,7 @@ import * as Sentry from "@sentry/nuxt";
 Sentry.init({
   dsn: useRuntimeConfig().public.sentryDSN,
   attachStacktrace: true,
+  dataCollection: { userInfo: false },
   integrations: [
     Sentry.replayIntegration(),
     Sentry.vueIntegration({

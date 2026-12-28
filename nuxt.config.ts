@@ -60,15 +60,11 @@ export default defineNuxtConfig({
     families: [{ name: "Merriweather Sans", weights: ["300 800"], styles: ["normal"] }],
   },
   sentry: {
-    sourceMapsUploadOptions: {
-      org: "hvconnect",
-      project: "portfolio",
-      authToken: process.env.NUXT_SENTRY_AUTH_TOKEN,
-    },
-    unstable_sentryBundlerPluginOptions: {
-      release: {
-        name: process.env.NUXT_SENTRY_RELEASE,
-      },
+    org: "hvconnect",
+    project: "portfolio",
+    authToken: process.env.NUXT_SENTRY_AUTH_TOKEN,
+    release: {
+      name: process.env.NUXT_SENTRY_RELEASE,
     },
   },
   content: {
