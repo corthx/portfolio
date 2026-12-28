@@ -2,6 +2,7 @@
 import type { defineConfig } from "cypress";
 
 export default {
+  defaultBrowser: "chrome",
   e2e: {
     specPattern: "cypress/smoke/**/*.cy.ts",
     // Not support/e2e.ts, which fakes the feature flags.

@@ -1,7 +1,7 @@
 ---
 test:e2e:
   stage: test
-  image: cypress/base:26.15.1
+  image: cypress/browsers:26.15.1
   needs:
     - job: generate-snapshot
       artifacts: true

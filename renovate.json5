@@ -150,11 +150,11 @@
         "⚠️ If this MR does not also bump `vue` and `vue-router`, check `node_modules/nuxt/package.json` and bump them on this branch to satisfy Nuxt's floors, or `npm ls vue vue-router` shows a nested copy and the type check fails.",
       ],
     },
-    // cypress/base tags are Node versions: keep test:e2e on the Node that mise
+    // cypress/browsers tags are Node versions: keep test:e2e on the Node that mise
     // installs for every other job, and type-check against that Node.
     {
       matchManagers: ["mise", "gitlabci", "npm"],
-      matchDepNames: ["node", "cypress/base", "@types/node"],
+      matchDepNames: ["node", "cypress/browsers", "@types/node"],
       groupName: "node",
     },
     // `verify` runs the smoke tests on cypress/included: keep it on the Cypress

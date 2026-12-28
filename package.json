@@ -14,7 +14,7 @@
     "lint:fix": "eslint . --fix",
     "test:e2e": "start-server-and-test 'serve -p 4173 .output/public' http://localhost:4173 'cypress run --e2e'",
     "test:e2e:record": "start-server-and-test 'serve -p 4173 .output/public' http://localhost:4173 'cypress run --e2e --record'",
-    "test:e2e:dev": "start-server-and-test 'serve -p 4173 .output/public' http://localhost:4173 'cypress open --e2e --browser chrome'",
+    "test:e2e:dev": "start-server-and-test 'serve -p 4173 .output/public' http://localhost:4173 'cypress open --e2e'",
     "test:e2e:smoke": "cypress run --e2e --config-file cypress.smoke.config.ts",
     "test:e2e:smoke:local": "start-server-and-test 'serve -p 4173 .output/public' http://localhost:4173 'cypress run --e2e --config-file cypress.smoke.config.ts --config baseUrl=http://localhost:4173'",
     "postinstall": "nuxt prepare"

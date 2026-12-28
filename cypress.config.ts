@@ -6,6 +6,7 @@ export default defineConfig({
   reporterOptions: {
     mochaFile: "tests-results/cypress/test-output-[hash].xml",
   },
+  defaultBrowser: "chrome",
   e2e: {
     specPattern: "cypress/e2e/**/*.{cy,spec}.{js,jsx,ts,tsx}",
     baseUrl: "http://localhost:4173",
