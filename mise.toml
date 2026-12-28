@@ -4,10 +4,10 @@ node = "26.15.1"
 # the npm it writes package-lock.json with, so both must move together.
 "npm:npm" = { version = "12.2.3", depends = ["node"] }
 opentofu = "1.13.11"
-shellcheck = "0.11.0"
+shellcheck = "0.12.0"
 tflint = "0.66.0"
 git-cliff = "2.14.2"
-glab = "1.135.0"
+glab = "1.140.0"
 prek = "0.6.2"
 rumdl = "0.4.3"
 tombi = "1.12.1"
