@@ -106,13 +106,19 @@ describe("Displaying home page", () => {
     });
 
     it("should be able to show and hide popup when clicking on it", () => {
-      cy.getByData("popup").should("not.be.visible");
+      cy.getByData("popup").should(($el) => {
+        expect($el[0]?.getBoundingClientRect().right).to.be.at.most(0);
+      });
 
       cy.getByData("eyes").click();
-      cy.getByData("popup").should("be.visible");
+      cy.getByData("popup").should(($el) => {
+        expect($el[0]?.getBoundingClientRect().left).to.equal(0);
+      });
 
       cy.getByData("eyes").click();
-      cy.getByData("popup").should("not.be.visible");
+      cy.getByData("popup").should(($el) => {
+        expect($el[0]?.getBoundingClientRect().right).to.be.at.most(0);
+      });
     });
 
     context("Language switcher", () => {
