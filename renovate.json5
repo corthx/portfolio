@@ -33,6 +33,8 @@
   rangeStrategy: "pin",
   lockFileMaintenance: {
     enabled: true,
+    // The default stops at 4am, so one failed run could skip the week.
+    schedule: ["on monday"],
   },
 
   gitlabci: {
