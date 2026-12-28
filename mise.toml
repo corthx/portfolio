@@ -2,7 +2,7 @@
 node = "26.15.1"
 # Same version as packageManager in package.json: Renovate reads that one to pick
 # the npm it writes package-lock.json with, so both must move together.
-"npm:npm" = { version = "11.21.3", depends = ["node"] }
+"npm:npm" = { version = "12.2.3", depends = ["node"] }
 opentofu = "1.13.11"
 shellcheck = "0.11.0"
 tflint = "0.66.0"

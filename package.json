@@ -2,7 +2,7 @@
   "name": "portfolio-corentin-hervaud",
   "private": true,
   "type": "module",
-  "packageManager": "npm@11.21.3",
+  "packageManager": "npm@12.2.3",
   "scripts": {
     "build": "nuxt build",
     "build:preview": "nuxt preview",
@@ -87,5 +87,11 @@
     "@rollup/rollup-win32-arm64-msvc": "4.68.7",
     "@rollup/rollup-win32-ia32-msvc": "4.68.7",
     "@rollup/rollup-win32-x64-msvc": "4.68.7"
+  },
+  "allowScripts": {
+    "@sentry/cli": false,
+    "cypress": true,
+    "esbuild": false,
+    "fsevents": false
   }
 }
