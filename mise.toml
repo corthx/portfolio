@@ -1,5 +1,5 @@
 [tools]
-node = "24.22.3"
+node = "26.15.1"
 # Same version as packageManager in package.json: Renovate reads that one to pick
 # the npm it writes package-lock.json with, so both must move together.
 "npm:npm" = { version = "11.21.3", depends = ["node"] }

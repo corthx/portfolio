@@ -151,10 +151,10 @@
       ],
     },
     // cypress/base tags are Node versions: keep test:e2e on the Node that mise
-    // installs for every other job.
+    // installs for every other job, and type-check against that Node.
     {
-      matchManagers: ["mise", "gitlabci"],
-      matchDepNames: ["node", "cypress/base"],
+      matchManagers: ["mise", "gitlabci", "npm"],
+      matchDepNames: ["node", "cypress/base", "@types/node"],
       groupName: "node",
     },
     // `verify` runs the smoke tests on cypress/included: keep it on the Cypress
