@@ -5,7 +5,7 @@
 # the DISCORD_DEPS_WEBHOOK_URL CI/CD variable.
 deps-digest:
   stage: maintenance
-  image: alpine:3.24.4
+  image: alpine:3.25.1
   needs: []
   dependencies: []
   extends:
