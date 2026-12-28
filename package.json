@@ -54,7 +54,7 @@
     "@types/node": "24.19.5",
     "@vue/tsconfig": "0.9.1",
     "cypress": "15.21.2",
-    "eslint-plugin-cypress": "6.4.4",
+    "eslint-plugin-cypress": "7.3.0",
     "eslint-plugin-mocha": "11.3.0",
     "prettier": "3.10.1",
     "prettier-plugin-organize-imports": "4.3.0",
