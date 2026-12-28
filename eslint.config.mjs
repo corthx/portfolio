@@ -14,6 +14,7 @@ export default withNuxt(
       "vue/no-v-html": "off",
       "vue/html-self-closing": "off",
       "mocha/no-mocha-arrows": "off",
+      "mocha/no-async-in-sync-tests": "off",
       "mocha/no-exclusive-tests": "error",
       "mocha/no-pending-tests": "error",
     },

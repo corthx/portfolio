@@ -19,7 +19,6 @@ import "./commands";
 // Alternatively you can use CommonJS syntax:
 // require('./commands')
 
-// eslint-disable-next-line mocha/no-top-level-hooks
 beforeEach(function () {
   const featureFlags = [
     "display-resume",
