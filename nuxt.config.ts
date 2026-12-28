@@ -37,7 +37,6 @@ export default defineNuxtConfig({
     "@nuxtjs/robots",
     "@nuxt/fonts",
     "nuxt-anchorscroll",
-    "@vueuse/nuxt",
     "@nuxt/image",
     "v-gsap-nuxt",
     "@nuxtjs/i18n",

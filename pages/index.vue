@@ -39,8 +39,12 @@ onMounted(() => {
   const displayResumeButtonFlag = useFlag("display-resume");
   const displayProjectsArchiveButtonFlag = useFlag("display-projects-archive");
 
-  syncRef(displayResumeButton, displayResumeButtonFlag, { direction: "rtl" });
-  syncRef(displayProjectsArchiveButton, displayProjectsArchiveButtonFlag, { direction: "rtl" });
+  watchEffect(() => {
+    displayResumeButton.value = displayResumeButtonFlag.value;
+  });
+  watchEffect(() => {
+    displayProjectsArchiveButton.value = displayProjectsArchiveButtonFlag.value;
+  });
 });
 </script>
 

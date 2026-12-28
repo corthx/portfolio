@@ -14,9 +14,15 @@ onMounted(() => {
   const displayLanguageSwitcherFlag = useFlag("display-language-switcher");
   const displayThemeSwitcherFlag = useFlag("display-theme-switcher");
 
-  syncRef(displayEyesPopup, displayAnimatedEyesFlag, { direction: "rtl" });
-  syncRef(displayLanguageSwitcher, displayLanguageSwitcherFlag, { direction: "rtl" });
-  syncRef(displayThemeSwitcher, displayThemeSwitcherFlag, { direction: "rtl" });
+  watchEffect(() => {
+    displayEyesPopup.value = displayAnimatedEyesFlag.value;
+  });
+  watchEffect(() => {
+    displayLanguageSwitcher.value = displayLanguageSwitcherFlag.value;
+  });
+  watchEffect(() => {
+    displayThemeSwitcher.value = displayThemeSwitcherFlag.value;
+  });
 });
 </script>
 
