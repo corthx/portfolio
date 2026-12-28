@@ -46,10 +46,13 @@ rollback:
   extends:
     - .default-retry
     - .not-interruptible
-    - .no-checkout
-    - .glab-image
+    - .toolset:deploy
+  cache:
+    - !reference [".mise-cache", cache]
   rules:
     - !reference [".rollback:rules", rules]
+  before_script:
+    - !reference [".mise-before_script", before_script]
   script:
     - |
       if [ -z "$PREVIOUS_VERSION" ]; then

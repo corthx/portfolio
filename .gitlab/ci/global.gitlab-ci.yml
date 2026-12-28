@@ -57,9 +57,6 @@ variables:
     name: renovate/renovate:45.44.5
     entrypoint: [""]
 
-.glab-image:
-  image: registry.gitlab.com/gitlab-org/cli:v1.135.0
-
 # Per-job tool sets. Adding a tool to mise.toml does not make it available to a
 # job — add it to the sets that need it
 .toolset:node:
@@ -76,6 +73,11 @@ variables:
   variables:
     TOOLSET: release
     TOOLSET_TOOLS: "node npm:npm git-cliff glab"
+
+.toolset:deploy:
+  variables:
+    TOOLSET: deploy
+    TOOLSET_TOOLS: "glab jq"
 
 # Base before_script: install the job's mise-managed tools and put them on PATH.
 # Pair it with one of the `.toolset:*` sets above.

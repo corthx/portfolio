@@ -6,12 +6,15 @@ deploy:
   extends:
     - .default-retry
     - .not-interruptible
-    - .no-checkout
-    - .glab-image
+    - .toolset:deploy
+  cache:
+    - !reference [".mise-cache", cache]
   rules:
     - !reference [".deploy:rules", rules]
+  before_script:
+    - !reference [".mise-before_script", before_script]
   script:
-    - previous=$(wget -q -O - "$SITE_PROD_URL/version.json" | jq -r '.version // empty' || true)
+    - previous=$(curl -fsSL "$SITE_PROD_URL/version.json" | jq -r '.version // empty' || true)
     - echo "PREVIOUS_VERSION=$previous" | tee previous.env
     # The runner can reuse a folder with files from an earlier job.
     - rm -rf .output/public

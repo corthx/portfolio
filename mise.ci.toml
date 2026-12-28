@@ -1,4 +1,7 @@
 # Loaded when MISE_ENV=ci.
+[tools]
+jq = "1.8.2"
+
 [settings]
 # `mise run` installs every missing tool in the config, not just the task's, which would undo
 # the per-job tool filtering in .gitlab/ci/global.gitlab-ci.yml.
