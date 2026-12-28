@@ -157,6 +157,13 @@
       matchDepNames: ["node", "cypress/base"],
       groupName: "node",
     },
+    // `verify` runs the smoke tests on cypress/included: keep it on the Cypress
+    // that test:e2e runs.
+    {
+      matchManagers: ["npm", "gitlabci"],
+      matchDepNames: ["cypress", "cypress/included"],
+      groupName: "cypress",
+    },
     // npm is pinned twice: packageManager in package.json (the npm Renovate
     // writes package-lock.json with) and npm:npm in mise.toml (the npm CI runs
     // `npm ci` with). A mismatch makes Renovate's lock files fail `npm ci`.
