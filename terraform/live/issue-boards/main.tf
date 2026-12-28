@@ -17,7 +17,7 @@ provider "gitlab" {
 
 module "boards" {
   source  = "gitlab.com/corthx/issue-board/gitlab"
-  version = "0.0.3"
+  version = "0.0.12"
 
   scope   = "project"
   project = "corthx/portfolio"
