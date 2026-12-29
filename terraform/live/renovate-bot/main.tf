@@ -31,7 +31,7 @@ module "bot" {
   project         = "corthx/portfolio"
   name            = "Renovate Bot"
   username        = "portfolio-renovate-bot"
-  access_level    = "maintainer"
+  access_level    = "developer"
   token_name      = "Renovate Bot Token used in Portfolio GitLab CI"
   token_scopes    = ["api"]
 
