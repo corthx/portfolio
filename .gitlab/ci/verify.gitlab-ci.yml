@@ -1,7 +1,7 @@
 ---
 .smoke-test:
   image:
-    name: cypress/included:16.6.0
+    name: cypress/included:16.7.0
     entrypoint: [""]
   extends:
     - .default-retry

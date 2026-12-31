@@ -52,7 +52,7 @@
     "@nuxt/eslint": "1.17.0",
     "@types/node": "26.6.12",
     "@vue/tsconfig": "0.9.1",
-    "cypress": "16.6.0",
+    "cypress": "16.7.0",
     "eslint-plugin-cypress": "7.3.0",
     "eslint-plugin-mocha": "12.0.2",
     "prettier": "3.10.3",
