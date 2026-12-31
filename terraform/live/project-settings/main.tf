@@ -45,3 +45,11 @@ module "project_settings" {
     package_registry = "private"
   }
 }
+
+# The release job creates its tag with the rights of the user who triggered the
+# pipeline, which is the Renovate bot, a Developer, when it automerges.
+resource "gitlab_tag_protection" "release" {
+  project             = local.project
+  tag                 = "*.*.*"
+  create_access_level = "developer"
+}
