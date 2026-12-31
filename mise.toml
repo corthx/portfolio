@@ -10,7 +10,7 @@ git-cliff = "2.14.2"
 glab = "1.140.0"
 prek = "0.6.2"
 rumdl = "0.4.4"
-tombi = "1.12.3"
+tombi = "1.12.4"
 "github:owenlamont/ryl" = "0.30.1"
 
 [task_config]
