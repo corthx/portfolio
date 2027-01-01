@@ -10,8 +10,8 @@ git-cliff = "2.14.2"
 glab = "1.141.0"
 prek = "0.6.2"
 rumdl = "0.4.4"
-tombi = "1.12.4"
-"github:owenlamont/ryl" = "0.30.1"
+tombi = "1.12.6"
+"github:owenlamont/ryl" = "0.31.0"
 
 [task_config]
 includes = [
