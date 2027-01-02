@@ -6,8 +6,11 @@
   extends:
     - .default-retry
     - .not-interruptible
+  environment:
+    name: production
+    action: verify
   variables:
-    CYPRESS_BASE_URL: $SITE_PROD_URL
+    CYPRESS_BASE_URL: $CI_ENVIRONMENT_URL
   script:
     - cypress run --e2e --config-file cypress.smoke.config.ts
   artifacts:
@@ -20,7 +23,7 @@
   script:
     - echo "Waiting for $expected_version to be live..."
     - |
-      timeout 300 sh -c 'until wget -q -O - "$SITE_PROD_URL/version.json" | grep -qF "$1"; do sleep 5; done' \
+      timeout 300 sh -c 'until wget -q -O - "$CI_ENVIRONMENT_URL/version.json" | grep -qF "$1"; do sleep 5; done' \
         sh "\"version\":\"$expected_version\""
 
 verify:

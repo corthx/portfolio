@@ -14,7 +14,7 @@ deploy:
   before_script:
     - !reference [".mise-before_script", before_script]
   script:
-    - previous=$(curl -fsSL "$SITE_PROD_URL/version.json" | jq -r '.version // empty' || true)
+    - previous=$(curl -fsSL "$CI_ENVIRONMENT_URL/version.json" | jq -r '.version // empty' || true)
     - echo "PREVIOUS_VERSION=$previous" | tee previous.env
     # The runner can reuse a folder with files from an earlier job.
     - rm -rf .output/public
@@ -33,5 +33,5 @@ deploy:
   environment:
     name: production
     action: start
-    url: $SITE_PROD_URL
+    url: https://hervaud.fr
     deployment_tier: production

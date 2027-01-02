@@ -29,7 +29,6 @@ variables:
   MISE_YES: "1"
   # Logs glab in with CI_JOB_TOKEN.
   GLAB_ENABLE_CI_AUTOLOGIN: "true"
-  SITE_PROD_URL: https://hervaud.fr
 
 .default-retry:
   retry:
